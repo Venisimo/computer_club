@@ -8,6 +8,8 @@ import { requireAuth } from './middleware/auth.middleware.ts';
 
 import userRoutes from './routes/user.routes.ts';
 import clientRoutes from './routes/client.routes.ts';
+import employeeRoutes from './routes/employee.routes.ts';
+import workplaceRoutes from './routes/workplace.routes.ts';
 
 
 
@@ -21,6 +23,8 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(`${API_URL}/users`, userRoutes);
 app.use(`${API_URL}/clients`, requireAuth, clientRoutes);
+app.use(`${API_URL}/employees`, requireAuth, employeeRoutes);
+app.use(`${API_URL}/workplaces`, requireAuth, workplaceRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server started: http://localhost:${PORT}`);

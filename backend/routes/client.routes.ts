@@ -3,6 +3,8 @@ import controller from '../controllers/client.controller.ts';
 
 const router = Router();
 
+router.get('/', (req: any, res: any) => controller.Get(req, res));
+
 router.post('/', (req: any, res: any, next: any) => {
     const { name, surname, patronymic } = req.body;
 
