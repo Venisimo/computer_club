@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — Создание профиля</title>
+
+    <link rel="stylesheet" href="/styles/registration.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <main class="main">
+
+        <div class="registration-card">
+
+            <div class="registration-header">
+                <h2>Создание учетной записи</h2>
+                <p>
+                    Для завершения регистрации, пожалуйста, введите свои данные.
+                </p>
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Ваше имя"
+                        required
+                        minlength="2"
+                        name="name"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="password"
+                        placeholder="Ваша фамилия"
+                        required
+                        name="surname"
+                        name="name"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="password"
+                        placeholder="Ваше отчество"
+                        required
+                        name="patronymic"
+                    >
+                </div>
+
+                <button type="submit" class="register-button">
+                    Создать
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+    <script src="../scripts/toggle-pass.js"></script>
+    <script type="module" src="../scripts/createProfile.js"></script>
+
+</body>
+</html>

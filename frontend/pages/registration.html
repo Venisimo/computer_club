@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — Регистрация</title>
+
+    <link rel="stylesheet" href="/styles/registration.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <i data-lucide="gamepad-2"></i>
+
+            <div class="logo-text">
+                <h1>GameZone</h1>
+                <span>Компьютерный клуб</span>
+            </div>
+        </div>
+
+        <a href="login" class="login-link">
+            Войти
+            <i data-lucide="arrow-right"></i>
+        </a>
+    </header>
+
+    <main class="main">
+
+        <div class="registration-card">
+
+            <div class="registration-header">
+                <h2>Регистрация</h2>
+                <p>
+                    Создайте аккаунт
+                </p>
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="input-group">
+                    <i data-lucide="user-round"></i>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Имя пользователя"
+                        required
+                        minlength="3"
+                        name="login"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <i data-lucide="mail"></i>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email"
+                        required
+                        name="email"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <i data-lucide="lock-keyhole"></i>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Пароль"
+                        required
+                        minlength="6"
+                        name="password"
+                    >
+                    <button type="button" class="toggle-password" data-target="password">
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <i data-lucide="lock"></i>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Повторите пароль"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="confirmPassword">
+                        <i data-lucide="eye"></i>
+                    </button>
+                </div>
+
+                <label class="agreement">
+                    <input type="checkbox" id="agreement" required>
+                    <span class="custom-checkbox"></span>
+
+                    <span class="agreement-text">
+                        Я согласен с
+                        <a href="#">условиями пользовательского соглашения</a>
+                    </span>
+                </label>
+
+                <button type="submit" class="register-button">
+                    Зарегистрироваться
+                </button>
+
+                <div class="divider">
+                    <span>или</span>
+                </div>
+
+                <div class="social-buttons">
+                    <button type="button" class="social-button" title="Google">
+                        <span class="google-icon">G</span>
+                    </button>
+
+                    <button type="button" class="social-button" title="Telegram">
+                        <i data-lucide="send"></i>
+                    </button>
+
+                    <button type="button" class="social-button" title="VK">
+                        <span class="vk-icon">ᴠκ</span>
+                    </button>
+                </div>
+
+                <div class="bottom-text">
+                    Уже есть аккаунт?
+                    <a href="login">Войти</a>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script type="module" src="../scripts/createUser.js"></script>
+    <script src="../scripts/toggle-pass.js"></script>
+</body>
+</html>

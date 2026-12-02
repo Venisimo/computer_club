@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — Просмотр данных</title>
+
+    <link rel="stylesheet" href="/styles/data-view.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="/" class="logo">
+            <i data-lucide="gamepad-2"></i>
+
+            <div class="logo-text">
+                <h1>GameZone</h1>
+                <span>Компьютерный клуб</span>
+            </div>
+        </a>
+
+        <div class="header-right">
+            <span class="admin-label">
+                <i data-lucide="shield-check"></i>
+                Панель управления
+            </span>
+
+            <button class="profile-button" title="Профиль">
+                <i data-lucide="user-round"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <div class="page-heading">
+            <div>
+                <span class="page-subtitle">УПРАВЛЕНИЕ БАЗОЙ ДАННЫХ</span>
+                <h2>Просмотр данных</h2>
+                <p>Информация обо всех объектах компьютерного клуба</p>
+            </div>
+
+            <div class="database-status">
+                <span class="status-indicator"></span>
+                База данных
+            </div>
+        </div>
+
+
+        <section class="table-navigation">
+
+            <div class="navigation-heading">
+                <i data-lucide="database"></i>
+                <span>Таблицы базы данных</span>
+            </div>
+
+            <div class="table-tabs" id="tableTabs">
+
+                <button class="table-tab active" data-table="workplaces">
+                    <i data-lucide="monitor"></i>
+                    Рабочие места
+                </button>
+
+                <button class="table-tab" data-table="clients">
+                    <i data-lucide="users"></i>
+                    Клиенты
+                </button>
+
+                <button class="table-tab" data-table="sessions">
+                    <i data-lucide="timer"></i>
+                    Сеансы
+                </button>
+
+                <button class="table-tab" data-table="tariffs">
+                    <i data-lucide="tag"></i>
+                    Тарифы
+                </button>
+
+                <button class="table-tab" data-table="employees">
+                    <i data-lucide="contact"></i>
+                    Сотрудники
+                </button>
+
+                <button class="table-tab" data-table="positions">
+                    <i data-lucide="briefcase-business"></i>
+                    Должности
+                </button>
+
+                <button class="table-tab" data-table="bookings">
+                    <i data-lucide="calendar-days"></i>
+                    Бронирования
+                </button>
+
+                <button class="table-tab" data-table="equipment">
+                    <i data-lucide="cpu"></i>
+                    Оборудование
+                </button>
+
+                <button class="table-tab" data-table="equipment">
+                    <i data-lucide="hard-drive"></i>
+                    HDD
+                </button>
+
+                <button class="table-tab" data-table="equipment">
+                    <i data-lucide="hard-drive"></i>
+                    SSD
+                </button>
+
+                <button class="table-tab" data-table="equipment">
+                    <i data-lucide="monitor"></i>
+                    Видеокарты
+                </button>
+
+                <button class="table-tab" data-table="equipment">
+                    <i data-lucide="building"></i>
+                    Города
+                </button>
+                
+                <button class="table-tab" data-table="invoices">
+                    <i data-lucide="receipt"></i>
+                    Счета
+                </button>
+
+                <button class="table-tab" data-table="streets">
+                    <i data-lucide="signpost"></i>
+                    Улицы
+                </button>
+
+                <button class="table-tab" data-table="units">
+                    <i data-lucide="ruler"></i>
+                    Единицы измерения
+                </button>
+
+                <button class="table-tab" data-table="memory-types">
+                    <i data-lucide="binary"></i>
+                    Типы памяти
+                </button>
+
+                <button class="table-tab" data-table="form-factors">
+                    <i data-lucide="box"></i>
+                    Форм-факторы
+                </button>
+
+                <button class="table-tab" data-table="sockets">
+                    <i data-lucide="plug"></i>
+                    Сокеты
+                </button>
+
+                <button class="table-tab" data-table="motherboards">
+                    <i data-lucide="circuit-board"></i>
+                    Материнские платы
+                </button>
+
+                <button class="table-tab" data-table="processors">
+                    <i data-lucide="cpu"></i>
+                    Процессоры
+                </button>
+
+                <button class="table-tab" data-table="ram">
+                    <i data-lucide="memory-stick"></i>
+                    Модули памяти
+                </button>
+
+                <button class="table-tab" data-table="monitors">
+                    <i data-lucide="monitor"></i>
+                    Мониторы
+                </button>
+
+                <button class="table-tab" data-table="mice">
+                    <i data-lucide="mouse"></i>
+                    Мыши
+                </button>
+
+                <button class="table-tab" data-table="keyboards">
+                    <i data-lucide="keyboard"></i>
+                    Клавиатуры
+                </button>
+
+                <button class="table-tab" data-table="software">
+                    <i data-lucide="app-window"></i>
+                    Программы
+                </button>
+
+            </div>
+        </section>
+
+        <section class="content-section">
+
+            <div class="content-header">
+
+                <div class="content-title">
+                    <h3 id="tableTitle">Рабочие места</h3>
+                    <span id="recordCount">3 записи</span>
+                </div>
+
+                <div class="content-actions">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Поиск..."
+                        >
+                    </div>
+
+                    <button class="details-button" id="filterButton">
+                        <i data-lucide="list-filter"></i>
+                        Все
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="records-container" id="recordsContainer">
+
+            </div>
+
+        </section>
+
+    </main>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script type="module" src="/scripts/data-view.js"></script>
+
+</body>
+</html>

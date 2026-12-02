@@ -1,0 +1,533 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #090B18;
+    --card-background: rgba(13, 15, 31, 0.94);
+
+    --border: #282D4A;
+    --border-hover: #454B70;
+
+    --purple: #6C3BFF;
+    --purple-light: #9B5CFF;
+
+    --text-primary: #E8EAFF;
+    --text-secondary: #9299BA;
+    --text-muted: #686F91;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    background-color: var(--background);
+
+    background-image:
+        linear-gradient(
+            rgba(7, 9, 23, 0.65),
+            rgba(7, 9, 23, 0.78)
+        ),
+        url("../assets/images/auth-back.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.header {
+    height: 110px;
+    padding: 0 7.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(8, 10, 24, 0.82);
+    border-bottom: 1px solid rgba(90, 100, 160, 0.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.logo > svg {
+    width: 88px;
+    height: 65px;
+    color: #7355FF;
+    stroke-width: 1.6;
+}
+
+.logo-text h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo-text span {
+    display: block;
+    margin-top: 5px;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.login-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--text-primary);
+    font-size: 18px;
+    text-decoration: none;
+
+    transition: color 0.2s;
+}
+
+.login-link svg {
+    width: 22px;
+    color: var(--purple-light);
+}
+
+.login-link:hover {
+    color: var(--purple-light);
+}
+
+/* =========================
+   Основная область
+========================= */
+
+.main {
+    min-height: calc(100vh - 110px);
+    padding: 30px 20px 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================
+   Карточка регистрации
+========================= */
+
+.registration-card {
+    width: 100%;
+    max-width: 660px;
+    padding: 50px 54px;
+
+    background: var(--card-background);
+    border: 1px solid rgba(75, 82, 130, 0.55);
+    border-radius: 26px;
+
+    box-shadow:
+        0 0 50px rgba(33, 18, 90, 0.22),
+        0 20px 80px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(15px);
+}
+
+/*Заголовок*/
+
+.registration-header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.registration-header h2 {
+    font-size: 46px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.registration-header p {
+    margin-top: 18px;
+
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+/*Инпуты*/
+
+.input-group {
+    width: 100%;
+    height: 62px;
+    margin-bottom: 20px;
+    padding: 0 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: rgba(12, 14, 30, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.input-group > svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+
+    color: #C1C8E8;
+}
+
+.input-group:focus-within {
+    border-color: var(--purple);
+    box-shadow: 0 0 12px rgba(108, 59, 255, 0.15);
+}
+
+.input-group input {
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 17px;
+    color: var(--text-primary);
+}
+
+.input-group input::placeholder {
+    color: #7D85A7;
+}
+
+.input-group input:-webkit-autofill,
+.input-group input:-webkit-autofill:hover,
+.input-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+.toggle-password {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.toggle-password svg {
+    width: 22px;
+    height: 22px;
+}
+
+.toggle-password:hover {
+    color: var(--purple-light);
+}
+
+/* =========================
+   Согласие
+========================= */
+
+.agreement {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    margin: 24px 0 30px;
+
+    cursor: pointer;
+}
+
+.agreement input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.custom-checkbox {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+
+    border: 2px solid #414968;
+    border-radius: 7px;
+
+    transition: 0.2s;
+}
+
+.agreement input:checked + .custom-checkbox {
+    background: var(--purple);
+    border-color: var(--purple);
+}
+
+.agreement input:checked + .custom-checkbox::after {
+    content: "✓";
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+    color: white;
+    font-size: 18px;
+}
+
+.agreement input:focus-visible + .custom-checkbox {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+}
+
+.agreement-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+}
+
+.agreement-text a {
+    color: var(--purple-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================
+   Кнопка регистрации
+========================= */
+
+.register-button {
+    width: 100%;
+    height: 64px;
+
+    border: none;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #873FFF,
+        #5735F5
+    );
+
+    color: white;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        filter 0.2s;
+}
+
+.register-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 25px rgba(108, 59, 255, 0.3);
+}
+
+.register-button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   Разделитель
+========================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin: 30px 0;
+
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+
+    background: var(--border);
+}
+
+/* =========================
+   Социальные кнопки
+========================= */
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-button {
+    width: 78px;
+    height: 72px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(18, 20, 39, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.social-button:hover {
+    background: #1D2140;
+    border-color: var(--purple);
+    transform: translateY(-3px);
+}
+
+.social-button svg {
+    width: 30px;
+    height: 30px;
+    color: #43A7FF;
+}
+
+.google-icon {
+    font-size: 32px;
+    font-weight: 700;
+
+    background: conic-gradient(
+        from -45deg,
+        #4285F4 0deg 90deg,
+        #34A853 90deg 180deg,
+        #FBBC05 180deg 270deg,
+        #EA4335 270deg 360deg
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.vk-icon {
+    font-size: 26px;
+    font-weight: 800;
+    color: #4C9BE8;
+}
+
+/* =========================
+   Нижняя ссылка
+========================= */
+
+.bottom-text {
+    margin-top: 26px;
+
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+.bottom-text a {
+    color: var(--purple-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.bottom-text a:hover {
+    color: #C5A4FF;
+}
+
+/* =========================
+   Адаптивность
+========================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        height: 85px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        gap: 12px;
+    }
+
+    .logo > svg {
+        width: 54px;
+        height: 48px;
+    }
+
+    .logo-text h1 {
+        font-size: 23px;
+    }
+
+    .logo-text span {
+        font-size: 12px;
+    }
+
+    .login-link {
+        font-size: 15px;
+    }
+
+    .main {
+        min-height: calc(100vh - 85px);
+        padding: 25px 15px;
+    }
+
+    .registration-card {
+        padding: 35px 25px;
+        border-radius: 20px;
+    }
+
+    .registration-header h2 {
+        font-size: 34px;
+    }
+
+    .registration-header p {
+        font-size: 16px;
+    }
+
+    .input-group {
+        height: 56px;
+        border-radius: 12px;
+    }
+
+    .input-group input {
+        font-size: 15px;
+    }
+
+    .register-button {
+        height: 58px;
+        font-size: 16px;
+        border-radius: 14px;
+    }
+
+    .social-button {
+        width: 65px;
+        height: 60px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .registration-card {
+        padding: 30px 18px;
+    }
+
+    .logo-text span {
+        display: none;
+    }
+
+    .login-link {
+        gap: 5px;
+    }
+
+    .social-buttons {
+        gap: 15px;
+    }
+}

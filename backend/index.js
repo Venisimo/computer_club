@@ -1,0 +1,27 @@
+import express from 'express';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+import { API_URL } from '../config.js';
+import cookieParser from 'cookie-parser';
+import { requireAuth } from './middleware/auth.middleware.ts';
+
+import userRoutes from './routes/user.routes.ts';
+import clientRoutes from './routes/client.routes.ts';
+
+
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+const app = express();
+const PORT = 3000;
+
+app.use(express.json());
+app.use(cookieParser());
+app.use(`${API_URL}/users`, userRoutes);
+app.use(`${API_URL}/clients`, requireAuth, clientRoutes);
+
+app.listen(PORT, () => {
+    console.log(`Server started: http://localhost:${PORT}`);
+});
