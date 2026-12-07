@@ -144,3 +144,66 @@ textarea {
     background: #FFFFFF;
     border-color: var(--border);
 }
+
+/* Light theme: ensure interactive buttons use light surfaces and dark icons. */
+:root[data-theme="light"] .details-button,
+:root[data-theme="light"] .form-button.primary,
+:root[data-theme="light"] .form-button.secondary,
+:root[data-theme="light"] .preset-button,
+:root[data-theme="light"] .preset-button.active,
+:root[data-theme="light"] .table-tab,
+:root[data-theme="light"] .table-tab.active,
+:root[data-theme="light"] .row-action,
+:root[data-theme="light"] .document-card,
+:root[data-theme="light"] .document-card.active {
+    color: #49319E;
+    background: #F1EDFF;
+    border-color: #D4C9FF;
+    box-shadow: none;
+}
+
+:root[data-theme="light"] .details-button:hover,
+:root[data-theme="light"] .form-button.primary:hover,
+:root[data-theme="light"] .form-button.secondary:hover,
+:root[data-theme="light"] .preset-button:hover,
+:root[data-theme="light"] .preset-button.active:hover,
+:root[data-theme="light"] .table-tab:hover,
+:root[data-theme="light"] .table-tab.active:hover,
+:root[data-theme="light"] .row-action:hover,
+:root[data-theme="light"] .document-card:hover {
+    color: #392477;
+    background: #E8E0FF;
+    border-color: #BBAAFF;
+}
+
+:root[data-theme="light"] .details-button svg,
+:root[data-theme="light"] .form-button svg,
+:root[data-theme="light"] .preset-button svg,
+:root[data-theme="light"] .table-tab svg,
+:root[data-theme="light"] .row-action svg,
+:root[data-theme="light"] .document-card svg,
+:root[data-theme="light"] .profile-dropdown-item svg,
+:root[data-theme="light"] .profile-button svg {
+    color: #49319E !important;
+    stroke: #49319E;
+}
+
+:root[data-theme="light"] .table-tab.active,
+:root[data-theme="light"] .preset-button.active {
+    color: #392477;
+    background: #E8E0FF;
+    border-color: #BBAAFF;
+}
+
+:root[data-theme="light"] .form-button:disabled,
+:root[data-theme="light"] button:disabled {
+    opacity: 0.55;
+}
+
+:root[data-theme="light"] .analytics-toolbar input[type="date"],
+:root[data-theme="light"] .analytics-toolbar select {
+    color: var(--text-primary);
+    background: #FFFFFF;
+    border-color: var(--border);
+    color-scheme: light;
+}
