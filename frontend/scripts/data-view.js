@@ -27,6 +27,7 @@ const tables = {
 };
 
 let currentTable = 'workplaces';
+const sortByTable = {};
 const recordsContainer = document.getElementById('recordsContainer');
 const tableTitle = document.getElementById('tableTitle');
 const recordCount = document.getElementById('recordCount');
@@ -42,10 +43,41 @@ function escapeHtml(value) {
     return escapeHtmlText(value);
 }
 
+function compareValues(a, b) {
+    if (a === null || a === undefined || a === '') return b === null || b === undefined || b === '' ? 0 : 1;
+    if (b === null || b === undefined || b === '') return -1;
+
+    const aText = String(a).trim();
+    const bText = String(b).trim();
+    const aNumber = typeof a === 'number' ? a : (aText !== '' ? Number(aText) : NaN);
+    const bNumber = typeof b === 'number' ? b : (bText !== '' ? Number(bText) : NaN);
+    if (Number.isFinite(aNumber) && Number.isFinite(bNumber)) return aNumber - bNumber;
+
+    const aDate = typeof a === 'string' && /^\d{4}-\d{2}-\d{2}/.test(aText) ? Date.parse(aText) : NaN;
+    const bDate = typeof b === 'string' && /^\d{4}-\d{2}-\d{2}/.test(bText) ? Date.parse(bText) : NaN;
+    if (Number.isFinite(aDate) && Number.isFinite(bDate)) return aDate - bDate;
+
+    return aText.localeCompare(bText, 'ru', { numeric: true, sensitivity: 'base' });
+}
+
+function sortRecords(tableName, records) {
+    const sort = sortByTable[tableName];
+    if (!sort) return records;
+    const direction = sort.direction === 'asc' ? 1 : -1;
+    return [...records].sort((a, b) => compareValues(a[sort.key], b[sort.key]) * direction);
+}
+
 function createDatabaseTable(table, records) {
     if (!table.columns.length) return '';
+    const sort = sortByTable[currentTable];
     const hasActions = typeof table.rowActions === 'function';
-    const headers = table.columns.map(([, label]) => `<th>${escapeHtmlText(label)}</th>`).join('') + (hasActions ? '<th></th>' : '');
+    const headers = table.columns.map(([key, label]) => {
+        const active = sort?.key === key;
+        const direction = active ? sort.direction : null;
+        const indicator = direction === 'asc' ? ' ▲' : direction === 'desc' ? ' ▼' : ' ↕';
+        const ariaSort = direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none';
+        return `<th aria-sort="${ariaSort}"><button type="button" class="table-sort${active ? ' active' : ''}" data-sort-key="${escapeHtmlText(key)}" aria-label="Сортировать по столбцу ${escapeHtmlText(label)}${direction ? (direction === 'asc' ? ' по возрастанию' : ' по убыванию') : ''}" title="Нажмите для сортировки">${escapeHtmlText(label)}<span class="sort-indicator" aria-hidden="true">${indicator}</span></button></th>`;
+    }).join('') + (hasActions ? '<th aria-label="Действия"></th>' : '');
     const rows = records.map(record => `<tr>${table.columns.map(([key, label]) => `<td data-label="${escapeHtmlText(label)}">${escapeHtml(record[key])}</td>`).join('')}${hasActions ? `<td class="row-actions">${table.rowActions(record)}</td>` : ''}</tr>`).join('');
     return `<div class="database-table-wrap"><table class="database-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -54,7 +86,8 @@ export function renderRecords() {
     const table = tables[currentTable];
     const searchValue = searchInput.value.toLowerCase().trim();
     tableTitle.textContent = table.title;
-    const filteredRecords = table.records.filter(record => JSON.stringify(record).toLowerCase().includes(searchValue));
+    const matchingRecords = table.records.filter(record => JSON.stringify(record).toLowerCase().includes(searchValue));
+    const filteredRecords = sortRecords(currentTable, matchingRecords);
     recordCount.textContent = `${filteredRecords.length} записей`;
 
     if (table.loading) {
@@ -76,6 +109,18 @@ export function renderRecords() {
     else recordsContainer.innerHTML = `<div class="empty-state"><i data-lucide="database"></i><h3>Формат отображения не настроен</h3><p>Для таблицы «${escapeHtml(table.title)}» нужно добавить поля.</p></div>`;
     lucide.createIcons();
 }
+
+recordsContainer.addEventListener('click', event => {
+    const sortButton = event.target.closest('[data-sort-key]');
+    if (!sortButton) return;
+    const key = sortButton.dataset.sortKey;
+    const previousSort = sortByTable[currentTable];
+    sortByTable[currentTable] = {
+        key,
+        direction: previousSort?.key === key && previousSort.direction === 'asc' ? 'desc' : 'asc'
+    };
+    renderRecords();
+});
 
 async function loadTable(tableName) {
     const table = tables[tableName];
