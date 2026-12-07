@@ -5,7 +5,7 @@ export interface Client {
   id: number;
   name: string;
   surname: string;
-  patronymic: string;
+  patronymic: string | null;
 }
 
 export interface ClientForm {
