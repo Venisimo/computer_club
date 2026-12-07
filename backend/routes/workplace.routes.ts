@@ -4,7 +4,7 @@ import { requireRole } from '../middleware/auth.middleware.ts';
 
 const router = Router();
 
-// кто что может — совпадает с GRANT в базе
+const canView = requireRole('role_admin', 'role_operator', 'role_tech_spec', 'role_user');
 const canCreate = requireRole('role_admin', 'role_tech_spec');
 const canEdit = requireRole('role_admin', 'role_tech_spec', 'role_operator');
 const canDelete = requireRole('role_admin');
@@ -16,8 +16,7 @@ function checkId(req: any, res: any, next: any) {
     next();
 }
 
-router.get('/', (req: any, res: any) => controller.Get(req, res));
-
+router.get('/', canView, (req: any, res: any) => controller.Get(req, res));
 router.get('/options', canEdit, (req: any, res: any) => controller.Options(req, res));
 
 router.post('/', canCreate, (req: any, res: any, next: any) => {
@@ -31,7 +30,6 @@ router.post('/', canCreate, (req: any, res: any, next: any) => {
             return res.status(400).json({ message: `Не выбрано значение: ${label}` });
         }
     }
-
     next();
 }, (req: any, res: any) => controller.Create(req, res));
 

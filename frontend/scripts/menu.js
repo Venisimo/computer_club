@@ -1,41 +1,52 @@
 import { applyRoles } from './guard.js';
-import { initPreferences } from './preferences.js';
 
 const table = (name, label, roles) => ({ label, href: `/?table=${name}`, table: name, roles });
 const report = (name, label) => ({ label, href: `/documents?report=${name}` });
 const SEPARATOR = { separator: true };
 
+// Shared navigation. Documents are restricted because they include PII and SQL tools.
 const MENU = [
     { label: 'Разное', items: [
         { label: 'Обновить страницу', action: 'reload' },
         { label: 'SQL-консоль', href: '/documents', roles: 'role_admin' }
     ] },
-    { label: 'Документы', page: 'documents', items: [
+    { label: 'Документы', page: 'documents', roles: 'role_admin', items: [
         report('clients', 'Список клиентов'), report('employees', 'Список сотрудников'), report('workplaces', 'Список рабочих мест')
     ] },
-    { label: 'Клиенты', items: [table('clients', 'Клиенты'), table('sessions', 'Сеансы'), table('bookings', 'Бронирования'), table('invoices', 'Счета')] },
-    { label: 'Персонал', items: [table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности')] },
+    { label: 'Клиенты', items: [
+        table('clients', 'Клиенты', 'role_admin role_operator'), table('sessions', 'Сеансы', 'role_admin role_operator role_accountant'),
+        table('bookings', 'Бронирования', 'role_admin role_operator'), table('invoices', 'Счета', 'role_admin role_accountant')
+    ] },
+    { label: 'Персонал', items: [
+        table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности', 'role_admin role_hr')
+    ] },
     { label: 'Оборудование', items: [
         table('workplaces', 'Рабочие места'), table('equipment', 'Оборудование'), SEPARATOR,
         table('motherboards', 'Материнские платы'), table('processors', 'Процессоры'), table('ram', 'Модули памяти'),
-        table('monitors', 'Мониторы'), table('mice', 'Мыши'), table('keyboards', 'Клавиатуры'), table('software', 'Программы')
+        table('monitors', 'Мониторы'), table('mice', 'Мыши'), table('keyboards', 'Клавиатуры'), table('software', 'Программы'),
+        SEPARATOR,
+        table('workplace-hdd', 'Рабочее место — HDD', 'role_admin role_tech_spec'),
+        table('workplace-ssd', 'Рабочее место — SSD', 'role_admin role_tech_spec'),
+        table('workplace-gpu', 'Рабочее место — видеокарты', 'role_admin role_tech_spec'),
+        table('workplace-monitors', 'Рабочее место — мониторы', 'role_admin role_tech_spec'),
+        table('workplace-ram', 'Рабочее место — оперативная память', 'role_admin role_tech_spec'),
+        table('workplace-software', 'Рабочее место — ПО', 'role_admin role_tech_spec')
     ] },
     { label: 'Справочники', items: [
         table('tariffs', 'Тарифы'), table('streets', 'Улицы'), table('units', 'Единицы измерения'),
         table('memory-types', 'Типы памяти'), table('form-factors', 'Форм-факторы'), table('sockets', 'Сокеты')
     ] },
     { label: 'Просмотр данных', href: '/', page: 'data' },
-    { label: 'Аналитика', href: '/analytics', page: 'analytics', roles: 'role_admin' },
+    { label: 'Аналитика', href: '/analytics', page: 'analytics', roles: 'role_admin role_accountant' },
     { label: 'Окно', items: [
-        { label: 'Просмотр данных', href: '/' }, { label: 'Документы', href: '/documents' },
-        { label: 'Аналитика', href: '/analytics', roles: 'role_admin' }, SEPARATOR,
+        { label: 'Просмотр данных', href: '/' }, { label: 'Документы', href: '/documents', roles: 'role_admin' },
+        { label: 'Аналитика', href: '/analytics', roles: 'role_admin role_accountant' }, SEPARATOR,
         { label: 'Во весь экран', action: 'fullscreen' }
     ] },
     { label: 'Справка', items: [
         { label: 'Руководство пользователя', href: '/user-guide', page: 'user-guide' },
         { label: 'О программе', href: '/about', page: 'about' }
-    ] },
-    { label: 'Настройки', page: 'preferences', preferences: true }
+    ] }
 ];
 
 const ACTIONS = {
@@ -56,23 +67,15 @@ function renderDropdownItem(item) {
 }
 function renderTopItem(item) {
     const active = item.page && item.page === current ? ' active' : '';
-    const button = item.items || item.preferences
+    const button = item.items
         ? `<button type="button" class="menu-button${active}">${item.label}</button>`
-        : `<a class="menu-button${active}" href="${item.href}">${item.label}</a>`;
-    const dropdownContent = item.preferences
-        ? `<div class="preferences-dropdown">
-            <label class="preference-control"><span data-i18n="font">Шрифт</span><select data-preference="font"><option value="inter">Inter</option><option value="system">System</option><option value="georgia">Georgia</option></select></label>
-            <label class="preference-control"><span data-i18n="language">Язык</span><select data-preference="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
-            <label class="preference-control"><span data-i18n="theme">Тема</span><select data-preference="theme"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
-        </div>`
-        : item.items ? item.items.map(renderDropdownItem).join('') : '';
-    const dropdown = item.items || item.preferences ? `<div class="menu-dropdown">${dropdownContent}</div>` : '';
+        : `<a class="menu-button${active}" href="${item.href}"${roles(item)}>${item.label}</a>`;
+    const dropdown = item.items ? `<div class="menu-dropdown">${item.items.map(renderDropdownItem).join('')}</div>` : '';
     return `<div class="menu-item"${roles(item)}>${button}${dropdown}</div>`;
 }
 
 const menuBar = document.getElementById('menuBar');
 if (menuBar) menuBar.innerHTML = MENU.map(renderTopItem).join('');
-initPreferences();
 applyRoles().catch(error => console.error('Не удалось применить права интерфейса:', error));
 
 function closeMenu() { document.querySelectorAll('.menu-item.open').forEach(item => item.classList.remove('open')); }
