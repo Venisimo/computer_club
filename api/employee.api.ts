@@ -15,20 +15,32 @@ export interface Employee {
   'Дата увольнения': string | null;
 }
 
+export interface Option { id: number; name: string; }
+
+export interface EmployeeOptions {
+  positions: Option[];
+  cities: Option[];
+  streets: Option[];
+}
+
 export interface EmployeeForm {
   surname: string;
   name: string;
   patronymic: string | null;
   salary: number;
   position: number;
-  city: string;
-  street: string;
+  city: number;
+  street: number;
   house: string;
   apartment: string | null;
   dismissalDate: string | null;
 }
 
 class EmployeeApi extends BaseApi<Employee> {
+  options() {
+    return request<EmployeeOptions>(`${this.path}/options`);
+  }
+
   add(data: EmployeeForm) {
     return request<{ message: string; id: number }>(this.path, 'POST', data);
   }

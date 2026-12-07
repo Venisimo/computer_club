@@ -4,17 +4,20 @@ import type { FieldSpecs } from '../validation.ts';
 import { parseFields, buildInsert, buildUpdate, selectColumns } from '../validation.ts';
 
 const FIELDS: FieldSpecs = {
-  surname:      { column: 'Фамилия',        label: 'Фамилия',        type: 'text', required: true, max: 25 },
-  name:         { column: 'Имя',            label: 'Имя',            type: 'text', required: true, max: 25 },
-  patronymic:   { column: 'Отчество',       label: 'Отчество',       type: 'text', max: 25 },
-  salary:       { column: 'Оклад',          label: 'Оклад',          type: 'number', required: true },
-  position:     { column: 'Должность',      label: 'Должность',      type: 'id', required: true },
-  city:         { column: 'Город',          label: 'Город',          type: 'text', required: true, max: 50 },
-  street:       { column: 'Улица',          label: 'Улица',          type: 'text', required: true, max: 50 },
-  house:        { column: 'Дом',            label: 'Дом',            type: 'text', required: true, max: 10 },
-  apartment:    { column: 'Квартира',       label: 'Квартира',       type: 'text', max: 10 },
-  dismissalDate:{ column: 'Дата увольнения',label: 'Дата увольнения',type: 'date' }
+  surname:      { column: 'Фамилия',         label: 'Фамилия',         type: 'text', required: true, max: 25 },
+  name:         { column: 'Имя',             label: 'Имя',             type: 'text', required: true, max: 25 },
+  patronymic:   { column: 'Отчество',        label: 'Отчество',        type: 'text', max: 25 },
+  salary:       { column: 'Оклад',           label: 'Оклад',           type: 'number', required: true },
+  position:     { column: 'Должность',       label: 'Должность',       type: 'id', required: true },
+  city:         { column: 'Город',           label: 'Город',           type: 'id', required: true },
+  street:       { column: 'Улица',           label: 'Улица',           type: 'id', required: true },
+  house:        { column: 'Дом',             label: 'Дом',             type: 'text', required: true, max: 10 },
+  apartment:    { column: 'Квартира',        label: 'Квартира',        type: 'text', max: 10 },
+  dismissalDate:{ column: 'Дата увольнения', label: 'Дата увольнения', type: 'date' }
 };
+
+const list = (table: string) =>
+  `COALESCE((SELECT json_agg(json_build_object('id', id, 'name', "Название") ORDER BY id) FROM public."${table}"), '[]')`;
 
 class EmployeeController implements Controller {
   async Create(req: any, res: any): Promise<any> {
@@ -47,6 +50,20 @@ class EmployeeController implements Controller {
         [req.params.id]);
       if (result.rows.length === 0) return res.status(404).json({ message: 'Сотрудник не найден' });
       return res.json(result.rows[0]);
+    } catch (e) {
+      return res.status(500).json({ message: `${e}` });
+    }
+  }
+
+  async Options(req: any, res: any): Promise<any> {
+    try {
+      const result = await queryAs(req.user.role,
+        `SELECT json_build_object(
+          'positions', ${list('Должность')},
+          'cities', ${list('Город')},
+          'streets', ${list('Улица')}
+        ) AS options`);
+      return res.json(result.rows[0].options);
     } catch (e) {
       return res.status(500).json({ message: `${e}` });
     }
