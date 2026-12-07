@@ -1,0 +1,44 @@
+<dialog class="form-dialog" id="clientDialog">
+    <form class="form-dialog-body" id="clientForm">
+        <div class="form-dialog-header">
+            <h3 id="clientTitle">Новый клиент</h3>
+            <button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button>
+        </div>
+        <div class="form-grid">
+            <label class="form-field"><span>Фамилия</span><input name="surname" required maxlength="25"></label>
+            <label class="form-field"><span>Имя</span><input name="name" required maxlength="25"></label>
+            <label class="form-field"><span>Отчество</span><input name="patronymic" maxlength="25"></label>
+        </div>
+        <div class="form-error" id="clientFormError"></div>
+        <div class="form-dialog-actions">
+            <button type="button" class="form-button secondary" data-close>Отмена</button>
+            <button type="submit" class="form-button primary" id="clientSubmit">Добавить</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog class="form-dialog" id="employeeDialog">
+    <form class="form-dialog-body" id="employeeForm">
+        <div class="form-dialog-header">
+            <h3 id="employeeTitle">Новый сотрудник</h3>
+            <button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button>
+        </div>
+        <div class="form-grid">
+            <label class="form-field"><span>Фамилия</span><input name="surname" required maxlength="25"></label>
+            <label class="form-field"><span>Имя</span><input name="name" required maxlength="25"></label>
+            <label class="form-field"><span>Отчество</span><input name="patronymic" maxlength="25"></label>
+            <label class="form-field"><span>Оклад</span><input name="salary" type="number" min="0" step="0.01" required></label>
+            <label class="form-field"><span>Должность</span><select name="position" required></select></label>
+            <label class="form-field"><span>Город</span><select name="city" required></select></label>
+            <label class="form-field"><span>Улица</span><select name="street" required></select></label>
+            <label class="form-field"><span>Дом</span><input name="house" required maxlength="10"></label>
+            <label class="form-field"><span>Квартира</span><input name="apartment" maxlength="10"></label>
+            <label class="form-field"><span>Дата увольнения</span><input name="dismissalDate" type="date"></label>
+        </div>
+        <div class="form-error" id="employeeFormError"></div>
+        <div class="form-dialog-actions">
+            <button type="button" class="form-button secondary" data-close>Отмена</button>
+            <button type="submit" class="form-button primary" id="employeeSubmit">Добавить</button>
+        </div>
+    </form>
+</dialog>
