@@ -1,41 +1,98 @@
 /* =========================
-   Сортировка таблиц
+   Таблица базы данных
 ========================= */
 
-.database-table th {
-    padding: 0;
+.database-table-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 17px;
 }
+
+.database-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.database-table th,
+.database-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.database-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0;
+    background: #171A32;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.database-table td {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.database-table tbody tr {
+    transition: background 0.15s;
+}
+
+.database-table tbody tr:hover {
+    background: var(--card-hover);
+}
+
+.database-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================
+   Кнопки сортировки заголовков
+========================= */
 
 .table-sort {
     width: 100%;
     min-height: 48px;
     padding: 15px 18px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-
     background: transparent;
     border: none;
-
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
+    line-height: 1.35;
     text-align: left;
+    white-space: inherit;
     color: var(--text-secondary);
-
     cursor: pointer;
+    transition: color 0.15s, background 0.15s;
 }
 
 .table-sort:hover,
+.table-sort:focus-visible,
 .table-sort.active {
     color: var(--text-primary);
     background: rgba(108, 59, 255, 0.10);
 }
 
+.table-sort:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: -2px;
+    border-radius: 4px;
+}
+
 .sort-indicator {
     min-width: 14px;
+    flex: 0 0 auto;
     color: var(--text-muted);
     font-size: 11px;
     text-align: right;
@@ -43,4 +100,10 @@
 
 .table-sort.active .sort-indicator {
     color: var(--purple-light);
+}
+
+@media (max-width: 768px) {
+    .database-table {
+        min-width: 900px;
+    }
 }
