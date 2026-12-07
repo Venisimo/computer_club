@@ -1,0 +1,73 @@
+/* Документы и SQL-консоль */
+.documents-panel {
+    padding: 23px;
+    margin-bottom: 28px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.document-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.document-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-height: 90px;
+    padding: 17px;
+    text-align: left;
+    color: var(--text-primary);
+    background: #15182D;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.document-card:hover,
+.document-card.active {
+    background: #211B3C;
+    border-color: var(--purple-light);
+}
+
+.document-card > svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
+    color: var(--purple-light);
+}
+
+.document-card span,
+.document-card small {
+    display: block;
+}
+
+.document-card strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.document-card small {
+    margin-top: 7px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.documents-console textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.55;
+}
+
+.documents-no-access {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 800px) {
+    .document-list { grid-template-columns: 1fr; }
+}
