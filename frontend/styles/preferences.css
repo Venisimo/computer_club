@@ -1,0 +1,146 @@
+/* User-selectable preferences shared across app pages */
+:root {
+    --app-font-family: 'Inter', sans-serif;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+    font-family: var(--app-font-family);
+}
+
+.preferences-dropdown {
+    min-width: 245px;
+    padding: 12px;
+}
+
+.preference-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.preference-control + .preference-control {
+    border-top: 1px solid var(--border);
+}
+
+.preference-control select {
+    min-width: 125px;
+    height: 32px;
+    padding: 0 8px;
+    color: var(--text-primary);
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.preference-control select:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 1px;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+    --background: #F3F5FB;
+    --card-background: #FFFFFF;
+    --card-hover: #EEF0FA;
+    --border: #D8DCEE;
+    --border-hover: #AEB6D0;
+    --purple: #6540D9;
+    --purple-light: #7147E8;
+    --text-primary: #20243A;
+    --text-secondary: #555D78;
+    --text-muted: #747D99;
+}
+
+:root[data-theme="light"] body,
+:root[data-theme="light"] .header,
+:root[data-theme="light"] .menu-bar {
+    color: var(--text-primary);
+    background: var(--background);
+}
+
+:root[data-theme="light"] .header,
+:root[data-theme="light"] .menu-bar {
+    border-color: var(--border);
+}
+
+:root[data-theme="light"] .table-tab,
+:root[data-theme="light"] .search-box,
+:root[data-theme="light"] .profile-button,
+:root[data-theme="light"] .settings-field input,
+:root[data-theme="light"] .form-field input,
+:root[data-theme="light"] .form-field select,
+:root[data-theme="light"] .table-sort,
+:root[data-theme="light"] .form-button.secondary {
+    color: var(--text-primary);
+    background: #FFFFFF;
+}
+
+:root[data-theme="light"] .menu-dropdown,
+:root[data-theme="light"] .profile-dropdown,
+:root[data-theme="light"] .table-navigation,
+:root[data-theme="light"] .settings-page-card,
+:root[data-theme="light"] .documents-panel,
+:root[data-theme="light"] .form-dialog,
+:root[data-theme="light"] .database-table-wrap {
+    color: var(--text-primary);
+    background: #FFFFFF;
+    border-color: var(--border);
+}
+
+:root[data-theme="light"] .menu-button,
+:root[data-theme="light"] .menu-dropdown-item,
+:root[data-theme="light"] .profile-dropdown-item {
+    color: var(--text-secondary);
+}
+
+:root[data-theme="light"] .menu-dropdown-item:hover,
+:root[data-theme="light"] .profile-dropdown-item:hover {
+    color: var(--purple);
+    background: #F0EDFF;
+}
+
+:root[data-theme="light"] .database-table th,
+:root[data-theme="light"] .table-sort {
+    color: var(--text-secondary);
+    background: #F1F3FA;
+}
+
+:root[data-theme="light"] .database-table td {
+    color: var(--text-primary);
+}
+
+:root[data-theme="light"] .row-action,
+:root[data-theme="light"] .document-card {
+    color: var(--text-secondary);
+    background: #F6F7FC;
+    border-color: var(--border);
+}
+
+:root[data-theme="light"] .settings-field input,
+:root[data-theme="light"] .form-field input,
+:root[data-theme="light"] .form-field select,
+:root[data-theme="light"] .preference-control select {
+    color-scheme: light;
+}
+
+:root[data-theme="light"] .empty-state {
+    color: var(--text-primary);
+    background: #FFFFFF;
+    border-color: var(--border);
+}
+
+:root[data-theme="light"] .sql-console textarea {
+    color: var(--text-primary);
+    background: #FFFFFF;
+    border-color: var(--border);
+}

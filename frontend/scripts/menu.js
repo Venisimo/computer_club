@@ -1,32 +1,24 @@
 import { applyRoles } from './guard.js';
+import { initPreferences } from './preferences.js';
 
 const table = (name, label, roles) => ({ label, href: `/?table=${name}`, table: name, roles });
 const report = (name, label) => ({ label, href: `/documents?report=${name}` });
 const SEPARATOR = { separator: true };
 
-// Единое меню приложения, рендерится на всех страницах.
 const MENU = [
     { label: 'Разное', items: [
         { label: 'Обновить страницу', action: 'reload' },
         { label: 'SQL-консоль', href: '/documents', roles: 'role_admin' }
     ] },
     { label: 'Документы', page: 'documents', items: [
-        report('clients', 'Список клиентов'),
-        report('employees', 'Список сотрудников'),
-        report('workplaces', 'Список рабочих мест')
+        report('clients', 'Список клиентов'), report('employees', 'Список сотрудников'), report('workplaces', 'Список рабочих мест')
     ] },
-    { label: 'Клиенты', items: [
-        table('clients', 'Клиенты'), table('sessions', 'Сеансы'),
-        table('bookings', 'Бронирования'), table('invoices', 'Счета')
-    ] },
-    { label: 'Персонал', items: [
-        table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности')
-    ] },
+    { label: 'Клиенты', items: [table('clients', 'Клиенты'), table('sessions', 'Сеансы'), table('bookings', 'Бронирования'), table('invoices', 'Счета')] },
+    { label: 'Персонал', items: [table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности')] },
     { label: 'Оборудование', items: [
         table('workplaces', 'Рабочие места'), table('equipment', 'Оборудование'), SEPARATOR,
-        table('motherboards', 'Материнские платы'), table('processors', 'Процессоры'),
-        table('ram', 'Модули памяти'), table('monitors', 'Мониторы'), table('mice', 'Мыши'),
-        table('keyboards', 'Клавиатуры'), table('software', 'Программы')
+        table('motherboards', 'Материнские платы'), table('processors', 'Процессоры'), table('ram', 'Модули памяти'),
+        table('monitors', 'Мониторы'), table('mice', 'Мыши'), table('keyboards', 'Клавиатуры'), table('software', 'Программы')
     ] },
     { label: 'Справочники', items: [
         table('tariffs', 'Тарифы'), table('streets', 'Улицы'), table('units', 'Единицы измерения'),
@@ -35,57 +27,55 @@ const MENU = [
     { label: 'Просмотр данных', href: '/', page: 'data' },
     { label: 'Аналитика', href: '/analytics', page: 'analytics', roles: 'role_admin' },
     { label: 'Окно', items: [
-        { label: 'Просмотр данных', href: '/' },
-        { label: 'Документы', href: '/documents' },
-        { label: 'Аналитика', href: '/analytics', roles: 'role_admin' },
-        SEPARATOR,
+        { label: 'Просмотр данных', href: '/' }, { label: 'Документы', href: '/documents' },
+        { label: 'Аналитика', href: '/analytics', roles: 'role_admin' }, SEPARATOR,
         { label: 'Во весь экран', action: 'fullscreen' }
     ] },
     { label: 'Справка', items: [
         { label: 'Руководство пользователя', href: '/user-guide', page: 'user-guide' },
         { label: 'О программе', href: '/about', page: 'about' }
-    ] }
+    ] },
+    { label: 'Настройки', page: 'preferences', preferences: true }
 ];
 
 const ACTIONS = {
     reload: () => location.reload(),
     fullscreen: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
 };
-
 const PAGES = {
     '/': 'data', '/analytics': 'analytics', '/documents': 'documents', '/settings': 'settings',
     '/user-guide': 'user-guide', '/about': 'about'
 };
 const current = PAGES[location.pathname];
 
-function roles(item) {
-    return item.roles ? ` data-roles="${item.roles}"` : '';
-}
-
+function roles(item) { return item.roles ? ` data-roles="${item.roles}"` : ''; }
 function renderDropdownItem(item) {
     if (item.separator) return '<div class="menu-separator"></div>';
-    if (item.href) {
-        return `<a class="menu-dropdown-item" href="${item.href}"${item.table ? ` data-table="${item.table}"` : ''}${roles(item)}>${item.label}</a>`;
-    }
+    if (item.href) return `<a class="menu-dropdown-item" href="${item.href}"${item.table ? ` data-table="${item.table}"` : ''}${roles(item)}>${item.label}</a>`;
     return `<button type="button" class="menu-dropdown-item" data-action="${item.action}"${roles(item)}>${item.label}</button>`;
 }
-
 function renderTopItem(item) {
     const active = item.page && item.page === current ? ' active' : '';
-    const button = item.items
+    const button = item.items || item.preferences
         ? `<button type="button" class="menu-button${active}">${item.label}</button>`
         : `<a class="menu-button${active}" href="${item.href}">${item.label}</a>`;
-    const dropdown = item.items ? `<div class="menu-dropdown">${item.items.map(renderDropdownItem).join('')}</div>` : '';
+    const dropdownContent = item.preferences
+        ? `<div class="preferences-dropdown">
+            <label class="preference-control"><span data-i18n="font">Шрифт</span><select data-preference="font"><option value="inter">Inter</option><option value="system">System</option><option value="georgia">Georgia</option></select></label>
+            <label class="preference-control"><span data-i18n="language">Язык</span><select data-preference="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+            <label class="preference-control"><span data-i18n="theme">Тема</span><select data-preference="theme"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
+        </div>`
+        : item.items ? item.items.map(renderDropdownItem).join('') : '';
+    const dropdown = item.items || item.preferences ? `<div class="menu-dropdown">${dropdownContent}</div>` : '';
     return `<div class="menu-item"${roles(item)}>${button}${dropdown}</div>`;
 }
 
-document.getElementById('menuBar').innerHTML = MENU.map(renderTopItem).join('');
+const menuBar = document.getElementById('menuBar');
+if (menuBar) menuBar.innerHTML = MENU.map(renderTopItem).join('');
+initPreferences();
 applyRoles().catch(error => console.error('Не удалось применить права интерфейса:', error));
 
-function closeMenu() {
-    document.querySelectorAll('.menu-item.open').forEach(item => item.classList.remove('open'));
-}
-
+function closeMenu() { document.querySelectorAll('.menu-item.open').forEach(item => item.classList.remove('open')); }
 document.addEventListener('click', event => {
     const menuButton = event.target.closest('.menu-item > button.menu-button');
     if (menuButton) {
@@ -95,14 +85,8 @@ document.addEventListener('click', event => {
         if (!wasOpen) item.classList.add('open');
         return;
     }
-
     const actionButton = event.target.closest('.menu-dropdown-item[data-action]');
-    if (actionButton) {
-        closeMenu();
-        ACTIONS[actionButton.dataset.action]?.();
-        return;
-    }
-
+    if (actionButton) { closeMenu(); ACTIONS[actionButton.dataset.action]?.(); return; }
     const tableLink = event.target.closest('.menu-dropdown-item[data-table]');
     if (tableLink) {
         const tab = document.querySelector(`.table-tab[data-table="${tableLink.dataset.table}"]`);
@@ -112,9 +96,8 @@ document.addEventListener('click', event => {
             tab.click();
         }
     }
-    closeMenu();
+    if (!event.target.closest('.menu-item')) closeMenu();
 });
-
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
 if (current === 'data') {
