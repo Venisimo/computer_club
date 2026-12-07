@@ -9,7 +9,9 @@
     <link rel="stylesheet" href="/styles/data-view.css">
     <link rel="stylesheet" href="/styles/database-table.css">
     <link rel="stylesheet" href="/styles/menu.css">
+    <link rel="stylesheet" href="/styles/workplace-form.css">
     <link rel="stylesheet" href="/styles/logout.css">
+    <link rel="stylesheet" href="/styles/toast.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -311,9 +313,10 @@
                 </div>
 
                 <div class="content-actions">
-
-                    
-
+                    <button class="details-button" id="addButton" data-roles="role_admin role_tech_spec">
+                        <i data-lucide="plus"></i>
+                        Добавить
+                    </button>
                     <div class="search-box">
                         <i data-lucide="search"></i>
                         <input
@@ -343,11 +346,58 @@
 
         </section>
 
+        <dialog class="form-dialog" id="workplaceDialog">
+            <form class="form-dialog-body" id="workplaceForm">
+                <div class="form-dialog-header">
+                    <h3 id="workplaceTitle">Новое рабочее место</h3>
+                    <button type="button" class="form-dialog-close" data-close title="Закрыть">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <div class="form-grid">
+                    <label class="form-field"><span>Статус</span><select name="status" required></select></label>
+                    <label class="form-field"><span>Тариф</span><select name="tariff" required></select></label>
+                    <label class="form-field"><span>Материнская плата</span><select name="motherboard" required></select></label>
+                    <label class="form-field"><span>Оперативная память</span><select name="ram" required></select></label>
+                    <label class="form-field"><span>Процессор</span><select name="processor" required></select></label>
+                    <label class="form-field"><span>Мышь</span><select name="mouse" required></select></label>
+                    <label class="form-field"><span>Клавиатура</span><select name="keyboard" required></select></label>
+                </div>
+
+                <div class="form-error" id="workplaceFormError"></div>
+
+                <div class="form-dialog-actions">
+                    <button type="button" class="form-button secondary" data-close>Отмена</button>
+                    <button type="submit" class="form-button primary" id="workplaceSubmit">Добавить</button>
+                </div>
+            </form>
+        </dialog>
+        <dialog class="form-dialog confirm-dialog" id="deleteDialog">
+            <div class="form-dialog-body">
+                <div class="form-dialog-header">
+                    <h3>Удаление записи</h3>
+                    <button type="button" class="form-dialog-close" data-close title="Закрыть">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+
+                <p class="confirm-text" id="deleteText"></p>
+                <div class="form-error" id="deleteError"></div>
+
+                <div class="form-dialog-actions">
+                    <button type="button" class="form-button secondary" data-close>Отмена</button>
+                    <button type="button" class="form-button danger" id="deleteConfirm">Удалить</button>
+                </div>
+            </div>
+        </dialog>
+
     </main>
     <script>
         lucide.createIcons();
     </script>
     <script type="module" src="/scripts/data-view.js"></script>
+    <script type="module" src="/scripts/workplace-form.js"></script>
     <script type="module" src="/scripts/menu.js"></script>
     <script type="module" src="/scripts/export.js"></script>
     <script type="module" src="/scripts/logout.js"></script>

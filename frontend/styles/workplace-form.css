@@ -1,0 +1,248 @@
+/* =========================
+   Окно добавления записи
+========================= */
+
+#addButton[hidden] {
+    display: none;
+}
+
+.form-dialog {
+    width: min(580px, calc(100% - 32px));
+    margin: auto;
+    padding: 0;
+
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+
+    color: var(--text-primary);
+}
+
+.form-dialog::backdrop {
+    background: rgba(5, 6, 15, 0.7);
+    backdrop-filter: blur(3px);
+}
+
+.form-dialog-body {
+    padding: 23px;
+}
+
+.form-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.form-dialog-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.form-dialog-close {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #171A32;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-dialog-close:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+}
+
+.form-dialog-close svg {
+    width: 17px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form-field > span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.form-field select {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+
+    background: #15182D;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-primary);
+    color-scheme: dark;
+}
+
+.form-field select:focus {
+    border-color: var(--purple);
+}
+
+.form-dialog-body.loading .form-grid {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.form-error {
+    min-height: 18px;
+    margin-top: 14px;
+
+    font-size: 12px;
+    color: #FF7897;
+}
+
+.form-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 6px;
+}
+
+.form-button {
+    height: 40px;
+    padding: 0 18px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-button.secondary {
+    background: #15182D;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.form-button.secondary:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+}
+
+.form-button.primary {
+    background: linear-gradient(135deg, #713EFF, #5230D9);
+    border: 1px solid #8054FF;
+    color: white;
+}
+
+.form-button.primary:hover {
+    box-shadow: 0 4px 15px rgba(108, 59, 255, 0.3);
+}
+
+.form-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+@media (max-width: 480px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   Изменение и удаление
+========================= */
+
+.form-field[hidden] {
+    display: none;
+}
+
+.form-field select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.form-button.danger {
+    background: #2B1620;
+    border: 1px solid #6B2A3D;
+    color: #FF7897;
+}
+
+.form-button.danger:hover {
+    background: #3A1B29;
+    border-color: #FF7897;
+}
+
+.confirm-dialog {
+    width: min(440px, calc(100% - 32px));
+}
+
+.confirm-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* кнопки в строках таблицы */
+.row-actions-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.row-action {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #15182D;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.row-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.row-action:hover {
+    color: var(--text-primary);
+    border-color: var(--purple);
+}
+
+.row-action.danger:hover {
+    color: #FF7897;
+    border-color: #FF7897;
+    background: #2B1620;
+}

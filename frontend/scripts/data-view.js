@@ -69,10 +69,15 @@ function escapeHtmlText(value) {
 function createDatabaseTable(table, records) {
     if (table.columns.length === 0) return '';
 
-    const headers = table.columns.map(([, label]) => `<th>${escapeHtmlText(label)}</th>`).join('');
+    const hasActions = typeof table.rowActions === 'function';
+
+    const headers = table.columns.map(([, label]) => `<th>${escapeHtmlText(label)}</th>`).join('')
+        + (hasActions ? '<th></th>' : '');
+
     const rows = records.map(record => `
         <tr>
             ${table.columns.map(([key]) => `<td data-label="${escapeHtmlText(table.columns.find(([columnKey]) => columnKey === key)?.[1] || key)}">${escapeHtml(record[key])}</td>`).join('')}
+            ${hasActions ? `<td class="row-actions">${table.rowActions(record)}</td>` : ''}
         </tr>
     `).join('');
 
@@ -86,7 +91,7 @@ function createDatabaseTable(table, records) {
     `;
 }
 
-function renderRecords() {
+export function renderRecords() {
     const table = sqlResultData ?? tables[currentTable];
     const searchValue = searchInput.value.toLowerCase().trim();
 
@@ -216,4 +221,9 @@ loadTable(currentTable);
 
 export function getExportContext() {
     return { tables, currentTable };
+}
+
+export function reloadCurrentTable() {
+    tables[currentTable].loaded = false;
+    return loadTable(currentTable);
 }
