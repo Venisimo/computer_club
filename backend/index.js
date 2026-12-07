@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 import { API_URL } from '../config.js';
 import cookieParser from 'cookie-parser';
-import { requireAuth } from './middleware/auth.middleware.ts';
+import { requireAuth, requireRole } from './middleware/auth.middleware.ts';
 
 import userRoutes from './routes/user.routes.ts';
 import clientRoutes from './routes/client.routes.ts';
@@ -25,10 +25,10 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(`${API_URL}/users`, userRoutes);
 app.use(`${API_URL}/clients`, requireAuth, clientRoutes);
-app.use(`${API_URL}/employees`, requireAuth, employeeRoutes);
+app.use(`${API_URL}/employees`, requireAuth, requireRole('role_admin', 'role_hr'), employeeRoutes);
 app.use(`${API_URL}/workplaces`, requireAuth, workplaceRoutes);
-app.use(`${API_URL}/sql`, requireAuth, sqlRoutes);
-app.use(`${API_URL}/analytics`, requireAuth, analyticsRoutes);
+app.use(`${API_URL}/sql`, requireAuth, requireRole('role_admin'), sqlRoutes);
+app.use(`${API_URL}/analytics`, requireAuth, requireRole('role_admin'), analyticsRoutes);
 
 app.listen(PORT, () => {
     console.log(`Server started: http://localhost:${PORT}`);

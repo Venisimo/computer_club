@@ -1,4 +1,4 @@
-import pool from '../db.ts';
+import { queryAs } from '../db.ts';
 import type { Controller } from './controller.ts';
 
 class SqlController implements Controller {
@@ -10,8 +10,8 @@ class SqlController implements Controller {
         }
 
         try {
-            let result: any = await pool.query(query);
-            if (Array.isArray(result)) result = result[result.length - 1]; // несколько команд через ;
+            let result: any = await queryAs(req.user.role, query);
+            if (Array.isArray(result)) result = result[result.length - 1];
 
             res.json({
                 columns: (result.fields ?? []).map((f: any) => f.name),

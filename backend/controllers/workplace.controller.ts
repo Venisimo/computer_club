@@ -1,4 +1,4 @@
-import db from '../db.ts'
+import { queryAs } from '../db.ts';
 import type { Controller } from './controller.ts';
 
 class WorkplaceController implements Controller {
@@ -6,7 +6,7 @@ class WorkplaceController implements Controller {
 
   async Get(req: any, res: any): Promise<any> {
     try {
-      const workplaces = await db.query(`SELECT id, "Статус", "Тариф", "Материнская плата", "Оперативная память", "Процессор", "Мышь", "Клавиатура" FROM public."Рабочее место"`);
+      const workplaces = await queryAs(req.user.role, `SELECT id, "Статус", "Тариф", "Материнская плата", "Оперативная память", "Процессор", "Мышь", "Клавиатура" FROM public."Рабочее место"`);
       return res.json(workplaces.rows);
     } catch (e) {
       return res.status(500).json({ message: `${e}` });

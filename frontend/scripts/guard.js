@@ -15,6 +15,13 @@ export async function guard(page) {
     }
 }
 
+export async function applyRoles() {
+    const me = await userApi.me();
+    document.querySelectorAll('[data-roles]').forEach(el => {
+        if (!el.dataset.roles.split(' ').includes(me.role)) el.remove();
+    });
+}
+
 export async function redirectIfLoggedIn() {
     try {
         const me = await userApi.me();

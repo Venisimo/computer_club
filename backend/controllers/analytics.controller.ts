@@ -1,4 +1,4 @@
-import pool from '../db.ts';
+import { queryAs } from '../db.ts';
 import type { Controller } from './controller.ts';
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -75,7 +75,7 @@ class AnalyticsController implements Controller {
         const to = DATE_RE.test(String(req.query.to)) ? String(req.query.to) : null;
         const params = [from, to];
 
-        const run = async (sql: string) => (await pool.query(PERIOD_CTE + sql, params)).rows;
+        const run = async (sql: string) => (await queryAs(req.user.role, PERIOD_CTE + sql, params)).rows;
 
         try {
             const [kpi, byDay, byTariff, byHour, byEmployee, statuses] = await Promise.all([
@@ -84,7 +84,7 @@ class AnalyticsController implements Controller {
                 run(QUERIES.byTariff),
                 run(QUERIES.byHour),
                 run(QUERIES.byEmployee),
-                pool.query(STATUSES_QUERY).then((r: any) => r.rows)
+                queryAs(req.user.role, STATUSES_QUERY).then((r: any) => r.rows)
             ]);
 
             res.json({ kpi: kpi[0], byDay, byTariff, byHour, byEmployee, statuses });

@@ -45,7 +45,7 @@
             <button type="button" class="menu-button">Разное</button>
             <div class="menu-dropdown">
                 <button type="button" class="menu-dropdown-item">Обновить страницу</button>
-                <button type="button" class="menu-dropdown-item">SQL-консоль</button>
+                <button type="button" class="menu-dropdown-item" data-roles="role_admin">SQL-консоль</button>
             </div>
         </div>
 
@@ -59,7 +59,7 @@
             </div>
         </div>
 
-        <div class="menu-item">
+        <div class="menu-item" data-roles="role_admin role_hr">
             <button type="button" class="menu-button">Персонал</button>
             <div class="menu-dropdown">
                 <button type="button" class="menu-dropdown-item">Сотрудники</button>
@@ -101,7 +101,7 @@
         <div class="menu-item">
             <button type="button" class="menu-button" data-view="data">Просмотр данных</button>
         </div>
-        <div class="menu-item">
+        <div class="menu-item" data-roles="role_admin">
             <button type="button" class="menu-button" data-view="analytics">Аналитика</button>
         </div>
 
@@ -169,7 +169,7 @@
                     Тарифы
                 </button>
 
-                <button class="table-tab" data-table="employees">
+                <button class="table-tab" data-table="employees" data-roles="role_admin role_hr">
                     <i data-lucide="contact"></i>
                     Сотрудники
                 </button>
@@ -279,7 +279,7 @@
 
     
 
-    <section class="sql-console">
+    <section class="sql-console" data-roles="role_admin">
         <div class="navigation-heading">
             <i data-lucide="terminal"></i>
             <span>SQL-запрос</span>

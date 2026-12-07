@@ -1,5 +1,8 @@
 const routes = { data: '/', analytics: '/analytics' };
 const current = location.pathname === routes.analytics ? 'analytics' : 'data';
+import { applyRoles } from './guard.js';
+
+applyRoles();
 
 document.querySelectorAll('.menu-button[data-view]').forEach(button => {
     button.classList.toggle('active', button.dataset.view === current);

@@ -57,7 +57,7 @@ class UserController implements Controller {
 
   async Me(req: any, res: any): Promise<any> {
     try {
-      const r = await db.query(`SELECT client_id, employee_id FROM "Логины" WHERE id = $1`, [req.user.id]);
+      const r = await db.query(`SELECT client_id, employee_id, role FROM "Логины" WHERE id = $1`, [req.user.id]);
 
       if (r.rows.length === 0) {
         return res.status(401).json({ message: 'Пользователь не найден' });
