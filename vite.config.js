@@ -2,6 +2,7 @@ const pages = {
     '/registration': 'registration', 
     '/login': 'login', 
     '/set-data': 'set-data', 
+    '/analytics': 'analytics',
     '/': 'data-view' 
 };
 

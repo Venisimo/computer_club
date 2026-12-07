@@ -9,15 +9,12 @@
     <link rel="stylesheet" href="/styles/data-view.css">
     <link rel="stylesheet" href="/styles/database-table.css">
     <link rel="stylesheet" href="/styles/menu.css">
-    <link rel="stylesheet" href="/styles/analytics.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script src="https://unpkg.com/lucide@0.468.0"></script>
-    <script src="https://unpkg.com/chart.js@4.4.7/dist/chart.umd.js"></script>
-    <script src="https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 </head>
 <body>
 
@@ -100,6 +97,10 @@
             </div>
         </div>
 
+
+        <div class="menu-item">
+            <button type="button" class="menu-button" data-view="data">Просмотр данных</button>
+        </div>
         <div class="menu-item">
             <button type="button" class="menu-button" data-view="analytics">Аналитика</button>
         </div>
@@ -335,131 +336,6 @@
             
 
             <div class="records-container" id="recordsContainer">
-
-            </div>
-
-        </section>
-        
-
-
-        <section class="analytics" id="analyticsView" hidden>
-
-            <div class="analytics-toolbar">
-
-                <div class="toolbar-group">
-                    <label for="analyticsFrom">Период с</label>
-                    <input type="date" id="analyticsFrom">
-                </div>
-
-                <div class="toolbar-group">
-                    <label for="analyticsTo">по</label>
-                    <input type="date" id="analyticsTo">
-                </div>
-
-                <div class="toolbar-group">
-                    <label>Быстрый выбор</label>
-                    <div class="preset-buttons" id="presetButtons">
-                        <button class="preset-button" data-days="7">7 дней</button>
-                        <button class="preset-button" data-days="30">30 дней</button>
-                        <button class="preset-button" data-days="365">Год</button>
-                        <button class="preset-button active" data-days="0">Всё время</button>
-                    </div>
-                </div>
-
-                <div class="toolbar-spacer"></div>
-
-                <label class="auto-refresh">
-                    <input type="checkbox" id="autoRefresh">
-                    Автообновление
-                </label>
-
-                <div class="toolbar-group">
-                    <label for="refreshInterval">Интервал</label>
-                    <select id="refreshInterval">
-                        <option value="5">5 сек</option>
-                        <option value="10" selected>10 сек</option>
-                        <option value="30">30 сек</option>
-                        <option value="60">60 сек</option>
-                    </select>
-                </div>
-
-                <button class="details-button" id="analyticsRefresh">
-                    <i data-lucide="refresh-cw"></i>
-                    Обновить
-                </button>
-
-                <button class="details-button" id="analyticsPdf">
-                    <i data-lucide="file-down"></i>
-                    PDF
-                </button>
-
-            </div>
-
-            <p class="analytics-status" id="analyticsStatus"></p>
-
-            <div class="kpi-grid">
-                <div class="kpi-card"><span>Выручка</span><strong id="kpiRevenue">—</strong></div>
-                <div class="kpi-card"><span>Сеансов</span><strong id="kpiSessions">—</strong></div>
-                <div class="kpi-card"><span>Средний чек</span><strong id="kpiAvg">—</strong></div>
-                <div class="kpi-card"><span>Клиентов</span><strong id="kpiClients">—</strong></div>
-            </div>
-
-            <div class="charts-grid">
-
-                <div class="chart-card wide">
-                    <div class="chart-card-header">
-                        <h4>Выручка по дням</h4>
-                        <button class="details-button" data-export="chartRevenueByDay">
-                            <i data-lucide="image-down"></i>
-                            PNG
-                        </button>
-                    </div>
-                    <div class="chart-box"><canvas id="chartRevenueByDay"></canvas></div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h4>Рабочие места по статусам</h4>
-                        <button class="details-button" data-export="chartStatuses">
-                            <i data-lucide="image-down"></i>
-                            PNG
-                        </button>
-                    </div>
-                    <div class="chart-box"><canvas id="chartStatuses"></canvas></div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h4>Выручка по тарифам</h4>
-                        <button class="details-button" data-export="chartRevenueByTariff">
-                            <i data-lucide="image-down"></i>
-                            PNG
-                        </button>
-                    </div>
-                    <div class="chart-box"><canvas id="chartRevenueByTariff"></canvas></div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h4>Сеансы по часам суток</h4>
-                        <button class="details-button" data-export="chartSessionsByHour">
-                            <i data-lucide="image-down"></i>
-                            PNG
-                        </button>
-                    </div>
-                    <div class="chart-box"><canvas id="chartSessionsByHour"></canvas></div>
-                </div>
-
-                <div class="chart-card">
-                    <div class="chart-card-header">
-                        <h4>Выручка по сотрудникам</h4>
-                        <button class="details-button" data-export="chartRevenueByEmployee">
-                            <i data-lucide="image-down"></i>
-                            PNG
-                        </button>
-                    </div>
-                    <div class="chart-box"><canvas id="chartRevenueByEmployee"></canvas></div>
-                </div>
 
             </div>
 

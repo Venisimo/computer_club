@@ -1,5 +1,7 @@
 import { analyticsApi } from '../../api/analytics.api.ts';
+import { guard } from './guard.js';
 
+guard('home');
 
 const COLORS = ['#9B5CFF', '#45D483', '#FFCA69', '#FF7897', '#5CB8FF', '#C4A5FF', '#FF9F5C'];
 const STATUS_COLORS = {
@@ -239,7 +241,7 @@ function restartTimer() {
     clearInterval(timerId);
     timerId = null;
 
-    if (active && autoRefresh.checked) {
+    if (autoRefresh.checked) {
         timerId = setInterval(loadAnalytics, Number(refreshInterval.value) * 1000);
     }
 }
@@ -248,12 +250,8 @@ autoRefresh.addEventListener('change', restartTimer);
 refreshInterval.addEventListener('change', restartTimer);
 $('analyticsRefresh').addEventListener('click', loadAnalytics);
 
-// Вызывается из menu.js при переключении раздела
-export function setAnalyticsActive(value) {
-    active = value;
-    if (active) loadAnalytics();
-    restartTimer();
-}
+
+loadAnalytics();
 
 /* =========================
    Экспорт в PNG / PDF
