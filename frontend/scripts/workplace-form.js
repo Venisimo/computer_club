@@ -1,95 +1,80 @@
 import { workplaceApi } from '../../api/workplace.api.ts';
+import { clientApi } from '../../api/client.api.ts';
+import { employeeApi } from '../../api/employee.api.ts';
 import { userApi } from '../../api/user.api.ts';
 import { getExportContext, reloadCurrentTable, renderRecords } from './data-view.js';
 import { showToast } from './toast.js';
 
+const tables = getExportContext().tables;
 const addButton = document.getElementById('addButton');
 const recordsContainer = document.getElementById('recordsContainer');
-
-const dialog = document.getElementById('workplaceDialog');
-const form = document.getElementById('workplaceForm');
-const formTitle = document.getElementById('workplaceTitle');
-const formError = document.getElementById('workplaceFormError');
-const submitButton = document.getElementById('workplaceSubmit');
-
 const deleteDialog = document.getElementById('deleteDialog');
 const deleteText = document.getElementById('deleteText');
 const deleteError = document.getElementById('deleteError');
 const deleteConfirm = document.getElementById('deleteConfirm');
 
-// поле формы → ключ в ответе /workplaces/options
-const FIELDS = {
-    status: 'statuses',
-    tariff: 'tariffs',
-    motherboard: 'motherboards',
-    ram: 'ram',
-    processor: 'processors',
-    mouse: 'mice',
-    keyboard: 'keyboards'
+const configs = {
+    workplaces: {
+        api: workplaceApi, dialog: 'workplaceDialog', form: 'workplaceForm', title: 'workplaceTitle', error: 'workplaceFormError', submit: 'workplaceSubmit',
+        noun: 'Рабочее место', canAdd: ['role_admin', 'role_tech_spec'], canEdit: ['role_admin', 'role_tech_spec', 'role_operator'], canDelete: ['role_admin'],
+        fields: ['status', 'tariff', 'motherboard', 'ram', 'processor', 'mouse', 'keyboard'],
+        optionsKeys: { status: 'statuses', tariff: 'tariffs', motherboard: 'motherboards', ram: 'ram', processor: 'processors', mouse: 'mice', keyboard: 'keyboards' },
+        apiFor: () => workplaceApi,
+        numberFields: ['tariff', 'motherboard', 'ram', 'processor', 'mouse', 'keyboard']
+    },
+    clients: {
+        api: clientApi, dialog: 'clientDialog', form: 'clientForm', title: 'clientTitle', error: 'clientFormError', submit: 'clientSubmit',
+        noun: 'Клиент', canAdd: ['role_admin', 'role_operator'], canEdit: ['role_admin', 'role_operator'], canDelete: ['role_admin'],
+        fields: ['surname', 'name', 'patronymic'], numberFields: []
+    },
+    employees: {
+        api: employeeApi, dialog: 'employeeDialog', form: 'employeeForm', title: 'employeeTitle', error: 'employeeFormError', submit: 'employeeSubmit',
+        noun: 'Сотрудник', canAdd: ['role_admin', 'role_hr'], canEdit: ['role_admin', 'role_hr'], canDelete: ['role_admin'],
+        fields: ['surname', 'name', 'patronymic', 'salary', 'position', 'city', 'street', 'house', 'apartment', 'dismissalDate'],
+        optionsKeys: { position: 'positions', city: 'cities', street: 'streets' },
+        numberFields: ['salary', 'position', 'city', 'street']
+    }
 };
 
-// значения по умолчанию; у остальных полей выбирается первый элемент списка
-const DEFAULTS = { status: 'Свободно' };
-
-// кнопки в строках таблицы (только для удобства — реальные права проверяет сервер и база)
-const CAN_EDIT = ['role_admin', 'role_tech_spec', 'role_operator'];
-const CAN_DELETE = ['role_admin'];
-
 let role = null;
-let mode = 'add';       // 'add' | 'edit'
+let activeEntity = null;
+let activeMode = 'add';
 let editingId = null;
 let deletingId = null;
+let deleteEntity = null;
 
-/* =========================
-   Кнопки в строках таблицы
-========================= */
-
-function rowActions(record) {
+function rowActions(entity, record) {
+    const config = configs[entity];
     const id = Number(record.id);
     const buttons = [];
-
-    if (CAN_EDIT.includes(role)) {
-        buttons.push(`
-            <button type="button" class="row-action" data-action="edit" data-id="${id}" title="Изменить">
-                <i data-lucide="pencil"></i>
-            </button>`);
-    }
-
-    if (CAN_DELETE.includes(role)) {
-        buttons.push(`
-            <button type="button" class="row-action danger" data-action="delete" data-id="${id}" title="Удалить">
-                <i data-lucide="trash-2"></i>
-            </button>`);
-    }
-
+    if (config.canEdit.includes(role)) buttons.push(`<button type="button" class="row-action" data-action="edit" data-entity="${entity}" data-id="${id}" title="Изменить"><i data-lucide="pencil"></i></button>`);
+    if (config.canDelete.includes(role)) buttons.push(`<button type="button" class="row-action danger" data-action="delete" data-entity="${entity}" data-id="${id}" title="Удалить"><i data-lucide="trash-2"></i></button>`);
     return `<div class="row-actions-group">${buttons.join('')}</div>`;
 }
 
-async function initRowActions() {
+function setupActions() {
+    for (const entity of Object.keys(configs)) {
+        tables[entity].rowActions = record => rowActions(entity, record);
+    }
+    updateAddButton();
+    renderRecords();
+}
+
+async function init() {
     try {
         role = (await userApi.me()).role;
-    } catch {
-        return; // неавторизованного уведёт на /login guard
-    }
-
-    if (CAN_EDIT.includes(role)) {
-        getExportContext().tables.workplaces.rowActions = rowActions;
-        renderRecords();
+        setupActions();
+    } catch (error) {
+        console.error('Не удалось определить роль пользователя:', error);
     }
 }
 
-recordsContainer?.addEventListener('click', event => {
-    const button = event.target.closest('[data-action]');
-    if (!button) return;
-
-    const id = Number(button.dataset.id);
-    if (button.dataset.action === 'edit') openForm('edit', id);
-    if (button.dataset.action === 'delete') openDelete(id);
-});
-
-/* =========================
-   Форма: добавление / изменение
-========================= */
+function updateAddButton() {
+    if (!addButton) return;
+    const entity = getExportContext().currentTable;
+    const config = configs[entity];
+    addButton.hidden = !config || !config.canAdd.includes(role);
+}
 
 function fillSelect(select, items) {
     select.replaceChildren(...items.map(item => {
@@ -100,102 +85,130 @@ function fillSelect(select, items) {
     }));
 }
 
-function setBusy(busy) {
-    submitButton.disabled = busy;
+function setBusy(form, button, busy) {
+    button.disabled = busy;
     form.classList.toggle('loading', busy);
 }
 
-async function openForm(newMode, id = null) {
-    mode = newMode;
+async function openForm(entity, mode, id = null) {
+    const config = configs[entity];
+    activeEntity = entity;
+    activeMode = mode;
     editingId = id;
 
-    formTitle.textContent = mode === 'edit' ? `Рабочее место №${id}` : 'Новое рабочее место';
-    submitButton.textContent = mode === 'edit' ? 'Сохранить' : 'Добавить';
-    formError.textContent = '';
+    const dialog = document.getElementById(config.dialog);
+    const form = document.getElementById(config.form);
+    const title = document.getElementById(config.title);
+    const error = document.getElementById(config.error);
+    const submit = document.getElementById(config.submit);
+
+    title.textContent = mode === 'edit' ? `${config.noun} №${id}` : `Новый: ${config.noun.toLowerCase()}`;
+    submit.textContent = mode === 'edit' ? 'Сохранить' : 'Добавить';
+    error.textContent = '';
     form.reset();
-    setBusy(true);
+    setBusy(form, submit, true);
     dialog.showModal();
 
     try {
-        const [options, record] = await Promise.all([
-            workplaceApi.options(),
-            mode === 'edit' ? workplaceApi.getForEdit(id) : null
-        ]);
+        let record = null;
+        let options = null;
+        if (entity === 'workplaces') {
+            [options, record] = await Promise.all([workplaceApi.options(), mode === 'edit' ? workplaceApi.getForEdit(id) : null]);
+        } else if (entity === 'employees') {
+            [options, record] = await Promise.all([employeeApi.options(), mode === 'edit' ? employeeApi.getForEdit(id) : null]);
+        } else if (mode === 'edit') {
+            record = await clientApi.getForEdit(id);
+        }
 
-        for (const [field, key] of Object.entries(FIELDS)) {
-            const select = form.elements[field];
-            const wrapper = select.closest('.form-field');
-
-            // поле без списка (например, у оператора) скрываем
-            wrapper.hidden = !options[key];
-            if (options[key]) fillSelect(select, options[key]);
-
-            if (mode === 'edit') {
-                // поля, которые роль менять не может, показываем заблокированными
-                select.disabled = !options.editable.includes(field);
-                if (record[field] != null) select.value = record[field];
-            } else {
-                select.disabled = false;
-                if (DEFAULTS[field]) select.value = DEFAULTS[field];
+        if (entity === 'workplaces') {
+            for (const [field, key] of Object.entries(config.optionsKeys)) {
+                const input = form.elements[field];
+                const wrapper = input.closest('.form-field');
+                wrapper.hidden = !options[key];
+                if (options[key]) fillSelect(input, options[key]);
+                input.disabled = mode === 'edit' && !options.editable.includes(field);
+                if (mode === 'edit' && record[field] != null) input.value = record[field];
+                if (mode === 'add' && field === 'status') input.value = 'Свободно';
+            }
+        } else if (entity === 'employees') {
+            for (const [field, key] of Object.entries(config.optionsKeys)) {
+                fillSelect(form.elements[field], options[key] ?? []);
             }
         }
 
-        setBusy(false);
-    } catch (error) {
-        formError.textContent = error.message;
+        if (record) {
+            for (const field of config.fields) {
+                const input = form.elements[field];
+                const value = record[field];
+                if (input && value != null) input.value = value;
+            }
+        }
+        setBusy(form, submit, false);
+    } catch (requestError) {
+        error.textContent = requestError.message;
+        setBusy(form, submit, false);
     }
+}
+
+function formData(config, form) {
+    const data = Object.fromEntries(new FormData(form));
+    for (const field of config.fields) {
+        const element = form.elements[field];
+        if (!element || element.disabled) {
+            delete data[field];
+            continue;
+        }
+        if (data[field] === '') data[field] = null;
+        else if (config.numberFields.includes(field)) data[field] = Number(data[field]);
+    }
+    return data;
 }
 
 async function submitForm(event) {
     event.preventDefault();
-    formError.textContent = '';
-
-    // заблокированных полей в FormData нет, поэтому уходят только изменяемые
-    const data = Object.fromEntries(new FormData(form));
-    for (const key of Object.keys(data)) {
-        if (key !== 'status') data[key] = Number(data[key]);
-    }
-
-    setBusy(true);
+    const config = configs[activeEntity];
+    const form = event.currentTarget;
+    const error = document.getElementById(config.error);
+    const submit = document.getElementById(config.submit);
+    error.textContent = '';
+    const data = formData(config, form);
+    setBusy(form, submit, true);
 
     try {
-        if (mode === 'edit') {
-            await workplaceApi.edit(editingId, data);
-            showToast(`Рабочее место №${editingId} обновлено`);
+        if (activeMode === 'edit') {
+            await config.api.edit(editingId, data);
+            showToast(`${config.noun} №${editingId} обновлён`);
         } else {
-            const { id } = await workplaceApi.add(data);
-            showToast(`Рабочее место №${id} добавлено`);
+            const result = await config.api.add(data);
+            showToast(`${config.noun} №${result.id} добавлен`);
         }
-
-        dialog.close();
-        reloadCurrentTable();
-    } catch (error) {
-        formError.textContent = error.message;
+        document.getElementById(config.dialog).close();
+        await reloadCurrentTable();
+    } catch (requestError) {
+        error.textContent = requestError.message;
     } finally {
-        setBusy(false);
+        setBusy(form, submit, false);
     }
 }
 
-/* =========================
-   Удаление
-========================= */
-
-function openDelete(id) {
+function openDelete(entity, id) {
+    const config = configs[entity];
+    deleteEntity = entity;
     deletingId = id;
-    deleteText.textContent = `Рабочее место №${id} будет удалено без возможности восстановления.`;
+    deleteText.textContent = `${config.noun} №${id} будет удалён без возможности восстановления.`;
     deleteError.textContent = '';
     deleteDialog.showModal();
 }
 
 async function confirmDelete() {
+    const config = configs[deleteEntity];
     deleteConfirm.disabled = true;
     deleteError.textContent = '';
-
     try {
-        await workplaceApi.delete(deletingId);
+        await config.api.delete(deletingId);
         deleteDialog.close();
-        reloadCurrentTable();
-        showToast(`Рабочее место №${deletingId} удалено`);
+        await reloadCurrentTable();
+        showToast(`${config.noun} №${deletingId} удалён`);
     } catch (error) {
         deleteError.textContent = error.message;
     } finally {
@@ -203,33 +216,34 @@ async function confirmDelete() {
     }
 }
 
-/* =========================
-   Общее
-========================= */
+addButton?.addEventListener('click', () => {
+    const entity = getExportContext().currentTable;
+    if (configs[entity]) openForm(entity, 'add');
+});
 
-// кнопка «Добавить» нужна только на вкладке рабочих мест
-function updateAddButton() {
-    if (addButton) addButton.hidden = getExportContext().currentTable !== 'workplaces';
+document.querySelectorAll('.table-tab').forEach(tab => tab.addEventListener('click', updateAddButton));
+document.querySelectorAll('[data-select-table]').forEach(button => button.addEventListener('click', () => {
+    const tab = document.querySelector(`.table-tab[data-table="${button.dataset.selectTable}"]`);
+    tab?.click();
+}));
+
+recordsContainer?.addEventListener('click', event => {
+    const button = event.target.closest('[data-action][data-entity]');
+    if (!button) return;
+    const id = Number(button.dataset.id);
+    const entity = button.dataset.entity;
+    if (button.dataset.action === 'edit') openForm(entity, 'edit', id);
+    if (button.dataset.action === 'delete') openDelete(entity, id);
+});
+
+for (const config of Object.values(configs)) {
+    document.getElementById(config.form)?.addEventListener('submit', submitForm);
 }
-
-addButton?.addEventListener('click', () => openForm('add'));
-form?.addEventListener('submit', submitForm);
 deleteConfirm?.addEventListener('click', confirmDelete);
 
-[dialog, deleteDialog].forEach(item => {
-    item?.querySelectorAll('[data-close]').forEach(button => {
-        button.addEventListener('click', () => item.close());
-    });
+document.querySelectorAll('dialog [data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+}));
 
-    // клик по затемнённому фону закрывает окно
-    item?.addEventListener('click', event => {
-        if (event.target === item) item.close();
-    });
-});
-
-document.querySelectorAll('.table-tab').forEach(tab => {
-    tab.addEventListener('click', updateAddButton);
-});
-
-updateAddButton();
-initRowActions();
+init();

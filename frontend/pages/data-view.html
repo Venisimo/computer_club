@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,6 +9,7 @@
     <link rel="stylesheet" href="/styles/database-table.css">
     <link rel="stylesheet" href="/styles/menu.css">
     <link rel="stylesheet" href="/styles/workplace-form.css">
+    <link rel="stylesheet" href="/styles/person-form.css">
     <link rel="stylesheet" href="/styles/logout.css">
     <link rel="stylesheet" href="/styles/toast.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,342 +19,121 @@
     <script src="https://unpkg.com/lucide@0.468.0"></script>
 </head>
 <body>
-
     <header class="header">
         <a href="/" class="logo">
             <i data-lucide="gamepad-2"></i>
-
-            <div class="logo-text">
-                <h1>GameZone</h1>
-                <span>Компьютерный клуб</span>
-            </div>
+            <div class="logo-text"><h1>GameZone</h1><span>Компьютерный клуб</span></div>
         </a>
-
         <div class="profile-menu" id="profileMenu">
-            <button type="button" class="profile-button" id="profileButton" title="Профиль">
-                <i data-lucide="user-round"></i>
-            </button>
-
+            <button type="button" class="profile-button" id="profileButton" title="Профиль"><i data-lucide="user-round"></i></button>
             <div class="profile-dropdown">
-                <button type="button" class="profile-dropdown-item" id="logoutButton">
-                    <i data-lucide="log-out"></i>
-                    Выйти
-                </button>
+                <button type="button" class="profile-dropdown-item" id="logoutButton"><i data-lucide="log-out"></i>Выйти</button>
             </div>
         </div>
     </header>
 
     <nav class="menu-bar" id="menuBar">
-        <div class="menu-item">
-            <button type="button" class="menu-button">Разное</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Обновить страницу</button>
-                <button type="button" class="menu-dropdown-item" data-roles="role_admin">SQL-консоль</button>
-            </div>
-        </div>
-
-        <div class="menu-item">
-            <button type="button" class="menu-button">Клиенты</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Клиенты</button>
-                <button type="button" class="menu-dropdown-item">Сеансы</button>
-                <button type="button" class="menu-dropdown-item">Бронирования</button>
-                <button type="button" class="menu-dropdown-item">Счета</button>
-            </div>
-        </div>
-
-        <div class="menu-item" data-roles="role_admin role_hr">
-            <button type="button" class="menu-button">Персонал</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Сотрудники</button>
-                <button type="button" class="menu-dropdown-item">Должности</button>
-            </div>
-        </div>
-
-        <div class="menu-item">
-            <button type="button" class="menu-button">Оборудование</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Рабочие места</button>
-                <button type="button" class="menu-dropdown-item">Оборудование</button>
-                <div class="menu-separator"></div>
-                <button type="button" class="menu-dropdown-item">Материнские платы</button>
-                <button type="button" class="menu-dropdown-item">Процессоры</button>
-                <button type="button" class="menu-dropdown-item">Модули памяти</button>
-                <button type="button" class="menu-dropdown-item">Мониторы</button>
-                <button type="button" class="menu-dropdown-item">Мыши</button>
-                <button type="button" class="menu-dropdown-item">Клавиатуры</button>
-                <button type="button" class="menu-dropdown-item">Программы</button>
-            </div>
-        </div>
-
-        <div class="menu-item">
-            <button type="button" class="menu-button">
-                <i data-lucide="book-text"></i>
-                Справочники</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Тарифы</button>
-                <button type="button" class="menu-dropdown-item">Улицы</button>
-                <button type="button" class="menu-dropdown-item">Единицы измерения</button>
-                <button type="button" class="menu-dropdown-item">Типы памяти</button>
-                <button type="button" class="menu-dropdown-item">Форм-факторы</button>
-                <button type="button" class="menu-dropdown-item">Сокеты</button>
-            </div>
-        </div>
-
-
-        <div class="menu-item">
-            <button type="button" class="menu-button" data-view="data">Просмотр данных</button>
-        </div>
-        <div class="menu-item" data-roles="role_admin">
-            <button type="button" class="menu-button" data-view="analytics">Аналитика</button>
-        </div>
-
-        <div class="menu-item">
-            <button type="button" class="menu-button">Окно</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">Просмотр данных</button>
-                <button type="button" class="menu-dropdown-item">Аналитика</button>
-                <div class="menu-separator"></div>
-                <button type="button" class="menu-dropdown-item">Во весь экран</button>
-            </div>
-        </div>
-
-        <div class="menu-item">
-            <button type="button" class="menu-button">Справка</button>
-            <div class="menu-dropdown">
-                <button type="button" class="menu-dropdown-item">О программе</button>
-            </div>
-        </div>
-
+        <div class="menu-item"><button type="button" class="menu-button">Разное</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" onclick="location.reload()">Обновить страницу</button>
+            <button type="button" class="menu-dropdown-item" data-roles="role_admin">SQL-консоль</button>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button">Клиенты</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" data-select-table="clients">Клиенты</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="sessions">Сеансы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="bookings">Бронирования</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="invoices">Счета</button>
+        </div></div>
+        <div class="menu-item" data-roles="role_admin role_hr"><button type="button" class="menu-button">Персонал</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" data-select-table="employees">Сотрудники</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="positions">Должности</button>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button">Оборудование</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" data-select-table="workplaces">Рабочие места</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="equipment">Оборудование</button>
+            <div class="menu-separator"></div>
+            <button type="button" class="menu-dropdown-item" data-select-table="motherboards">Материнские платы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="processors">Процессоры</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="ram">Модули памяти</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="monitors">Мониторы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="mice">Мыши</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="keyboards">Клавиатуры</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="software">Программы</button>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button"><i data-lucide="book-text"></i>Справочники</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" data-select-table="tariffs">Тарифы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="streets">Улицы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="units">Единицы измерения</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="memory-types">Типы памяти</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="form-factors">Форм-факторы</button>
+            <button type="button" class="menu-dropdown-item" data-select-table="sockets">Сокеты</button>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button active" data-view="data">Просмотр данных</button></div>
+        <div class="menu-item" data-roles="role_admin"><button type="button" class="menu-button" data-view="analytics">Аналитика</button></div>
+        <div class="menu-item"><button type="button" class="menu-button">Окно</button><div class="menu-dropdown">
+            <button type="button" class="menu-dropdown-item" onclick="location.href='/'">Просмотр данных</button>
+            <button type="button" class="menu-dropdown-item" onclick="location.href='/analytics'">Аналитика</button>
+            <div class="menu-separator"></div><button type="button" class="menu-dropdown-item" onclick="document.documentElement.requestFullscreen?.()">Во весь экран</button>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button">Справка</button><div class="menu-dropdown"><button type="button" class="menu-dropdown-item">О программе</button></div></div>
     </nav>
 
     <main class="main">
-
-        <div class="page-heading">
-            <div>
-                <span class="page-subtitle">УПРАВЛЕНИЕ БАЗОЙ ДАННЫХ</span>
-                <h2>Просмотр данных</h2>
-                <p>Информация обо всех объектах компьютерного клуба</p>
-            </div>
-
-            <!-- <div class="database-status">
-                <span class="status-indicator"></span>
-                База данных
-            </div> -->
-        </div>
-
+        <div class="page-heading"><div>
+            <span class="page-subtitle">УПРАВЛЕНИЕ БАЗОЙ ДАННЫХ</span>
+            <h2>Просмотр данных</h2>
+            <p>Информация обо всех объектах компьютерного клуба</p>
+        </div></div>
 
         <section class="table-navigation">
-
-            <div class="navigation-heading">
-                <i data-lucide="book-text"></i>
-                <span>Справочники</span>
-            </div>
-
+            <div class="navigation-heading"><i data-lucide="book-text"></i><span>Таблицы базы данных</span></div>
             <div class="table-tabs" id="tableTabs">
-
-                <button class="table-tab active" data-table="workplaces">
-                    <i data-lucide="monitor"></i>
-                    Рабочие места
-                </button>
-
-                <button class="table-tab" data-table="clients">
-                    <i data-lucide="users"></i>
-                    Клиенты
-                </button>
-
-                <button class="table-tab" data-table="sessions">
-                    <i data-lucide="timer"></i>
-                    Сеансы
-                </button>
-
-                <button class="table-tab" data-table="tariffs">
-                    <i data-lucide="tag"></i>
-                    Тарифы
-                </button>
-
-                <button class="table-tab" data-table="employees" data-roles="role_admin role_hr">
-                    <i data-lucide="contact"></i>
-                    Сотрудники
-                </button>
-
-                <button class="table-tab" data-table="positions">
-                    <i data-lucide="briefcase-business"></i>
-                    Должности
-                </button>
-
-                <button class="table-tab" data-table="bookings">
-                    <i data-lucide="calendar-days"></i>
-                    Бронирования
-                </button>
-
-                <button class="table-tab" data-table="equipment">
-                    <i data-lucide="cpu"></i>
-                    Оборудование
-                </button>
-
-                <button class="table-tab" data-table="equipment">
-                    <i data-lucide="hard-drive"></i>
-                    HDD
-                </button>
-
-                <button class="table-tab" data-table="equipment">
-                    <i data-lucide="hard-drive"></i>
-                    SSD
-                </button>
-
-                <button class="table-tab" data-table="equipment">
-                    <i data-lucide="monitor"></i>
-                    Видеокарты
-                </button>
-
-                <button class="table-tab" data-table="equipment">
-                    <i data-lucide="building"></i>
-                    Города
-                </button>
-                
-                <button class="table-tab" data-table="invoices">
-                    <i data-lucide="receipt"></i>
-                    Счета
-                </button>
-
-                <button class="table-tab" data-table="streets">
-                    <i data-lucide="signpost"></i>
-                    Улицы
-                </button>
-
-                <button class="table-tab" data-table="units">
-                    <i data-lucide="ruler"></i>
-                    Единицы измерения
-                </button>
-
-                <button class="table-tab" data-table="memory-types">
-                    <i data-lucide="binary"></i>
-                    Типы памяти
-                </button>
-
-                <button class="table-tab" data-table="form-factors">
-                    <i data-lucide="box"></i>
-                    Форм-факторы
-                </button>
-
-                <button class="table-tab" data-table="sockets">
-                    <i data-lucide="plug"></i>
-                    Сокеты
-                </button>
-
-                <button class="table-tab" data-table="motherboards">
-                    <i data-lucide="circuit-board"></i>
-                    Материнские платы
-                </button>
-
-                <button class="table-tab" data-table="processors">
-                    <i data-lucide="cpu"></i>
-                    Процессоры
-                </button>
-
-                <button class="table-tab" data-table="ram">
-                    <i data-lucide="memory-stick"></i>
-                    Модули памяти
-                </button>
-
-                <button class="table-tab" data-table="monitors">
-                    <i data-lucide="monitor"></i>
-                    Мониторы
-                </button>
-
-                <button class="table-tab" data-table="mice">
-                    <i data-lucide="mouse"></i>
-                    Мыши
-                </button>
-
-                <button class="table-tab" data-table="keyboards">
-                    <i data-lucide="keyboard"></i>
-                    Клавиатуры
-                </button>
-
-                <button class="table-tab" data-table="software">
-                    <i data-lucide="app-window"></i>
-                    Программы
-                </button>
-
+                <button class="table-tab active" data-table="workplaces"><i data-lucide="monitor"></i>Рабочие места</button>
+                <button class="table-tab" data-table="clients"><i data-lucide="users"></i>Клиенты</button>
+                <button class="table-tab" data-table="sessions"><i data-lucide="timer"></i>Сеансы</button>
+                <button class="table-tab" data-table="tariffs"><i data-lucide="tag"></i>Тарифы</button>
+                <button class="table-tab" data-table="employees" data-roles="role_admin role_hr"><i data-lucide="contact"></i>Сотрудники</button>
+                <button class="table-tab" data-table="positions"><i data-lucide="briefcase-business"></i>Должности</button>
+                <button class="table-tab" data-table="bookings"><i data-lucide="calendar-days"></i>Бронирования</button>
+                <button class="table-tab" data-table="equipment"><i data-lucide="cpu"></i>Оборудование</button>
+                <button class="table-tab" data-table="invoices"><i data-lucide="receipt"></i>Счета</button>
+                <button class="table-tab" data-table="streets"><i data-lucide="signpost"></i>Улицы</button>
+                <button class="table-tab" data-table="units"><i data-lucide="ruler"></i>Единицы измерения</button>
+                <button class="table-tab" data-table="memory-types"><i data-lucide="binary"></i>Типы памяти</button>
+                <button class="table-tab" data-table="form-factors"><i data-lucide="box"></i>Форм-факторы</button>
+                <button class="table-tab" data-table="sockets"><i data-lucide="plug"></i>Сокеты</button>
+                <button class="table-tab" data-table="motherboards"><i data-lucide="circuit-board"></i>Материнские платы</button>
+                <button class="table-tab" data-table="processors"><i data-lucide="cpu"></i>Процессоры</button>
+                <button class="table-tab" data-table="ram"><i data-lucide="memory-stick"></i>Модули памяти</button>
+                <button class="table-tab" data-table="monitors"><i data-lucide="monitor"></i>Мониторы</button>
+                <button class="table-tab" data-table="mice"><i data-lucide="mouse"></i>Мыши</button>
+                <button class="table-tab" data-table="keyboards"><i data-lucide="keyboard"></i>Клавиатуры</button>
+                <button class="table-tab" data-table="software"><i data-lucide="app-window"></i>Программы</button>
             </div>
         </section>
 
-    
-
-    <section class="sql-console" data-roles="role_admin">
-        <div class="navigation-heading">
-            <i data-lucide="terminal"></i>
-            <span>SQL-запрос</span>
-        </div>
-
-        <textarea id="sqlInput" rows="4" spellcheck="false"
-            placeholder="SELECT * FROM ..."></textarea>
-
-        <div class="sql-actions">
-            <span class="sql-hint">Ctrl + Enter — выполнить</span>
-            <button class="details-button" id="sqlRunButton">
-                <i data-lucide="play"></i>
-                Выполнить
-            </button>
-        </div>
-
-        <div id="sqlResult"></div>
-    </section>
+        <section class="sql-console" data-roles="role_admin">
+            <div class="navigation-heading"><i data-lucide="terminal"></i><span>SQL-запрос</span></div>
+            <textarea id="sqlInput" rows="4" spellcheck="false" placeholder="SELECT * FROM ..."></textarea>
+            <div class="sql-actions"><span class="sql-hint">Ctrl + Enter — выполнить</span><button class="details-button" id="sqlRunButton"><i data-lucide="play"></i>Выполнить</button></div>
+            <div id="sqlResult"></div>
+        </section>
 
         <section class="content-section">
-
             <div class="content-header">
-
-                <div class="content-title">
-                    <h3 id="tableTitle">Рабочие места</h3>
-                    <span id="recordCount">3 записи</span>
-                </div>
-
+                <div class="content-title"><h3 id="tableTitle">Рабочие места</h3><span id="recordCount">0 записей</span></div>
                 <div class="content-actions">
-                    <button class="details-button" id="addButton" data-roles="role_admin role_tech_spec">
-                        <i data-lucide="plus"></i>
-                        Добавить
-                    </button>
-                    <div class="search-box">
-                        <i data-lucide="search"></i>
-                        <input
-                            type="text"
-                            id="searchInput"
-                            placeholder="Поиск..."
-                        >
-                    </div>
-
-                    <button class="details-button" id="exportButton" title="Экспортировать в CSV">
-                        <i data-lucide="download"></i>
-                        Экспорт
-                    </button>
-
-                    <button class="details-button" id="filterButton">
-                        <i data-lucide="list-filter"></i>
-                        Все
-                    </button>
-
+                    <button class="details-button" id="addButton" hidden><i data-lucide="plus"></i>Добавить</button>
+                    <div class="search-box"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="Поиск..."></div>
+                    <button class="details-button" id="exportButton" title="Экспортировать в CSV"><i data-lucide="download"></i>Экспорт</button>
+                    <button class="details-button" id="filterButton"><i data-lucide="list-filter"></i>Все</button>
                 </div>
             </div>
-            
-
-            <div class="records-container" id="recordsContainer">
-
-            </div>
-
+            <div class="records-container" id="recordsContainer"></div>
         </section>
 
         <dialog class="form-dialog" id="workplaceDialog">
             <form class="form-dialog-body" id="workplaceForm">
-                <div class="form-dialog-header">
-                    <h3 id="workplaceTitle">Новое рабочее место</h3>
-                    <button type="button" class="form-dialog-close" data-close title="Закрыть">
-                        <i data-lucide="x"></i>
-                    </button>
-                </div>
-
+                <div class="form-dialog-header"><h3 id="workplaceTitle">Новое рабочее место</h3><button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button></div>
                 <div class="form-grid">
                     <label class="form-field"><span>Статус</span><select name="status" required></select></label>
                     <label class="form-field"><span>Тариф</span><select name="tariff" required></select></label>
@@ -364,38 +143,54 @@
                     <label class="form-field"><span>Мышь</span><select name="mouse" required></select></label>
                     <label class="form-field"><span>Клавиатура</span><select name="keyboard" required></select></label>
                 </div>
-
                 <div class="form-error" id="workplaceFormError"></div>
-
-                <div class="form-dialog-actions">
-                    <button type="button" class="form-button secondary" data-close>Отмена</button>
-                    <button type="submit" class="form-button primary" id="workplaceSubmit">Добавить</button>
-                </div>
+                <div class="form-dialog-actions"><button type="button" class="form-button secondary" data-close>Отмена</button><button type="submit" class="form-button primary" id="workplaceSubmit">Добавить</button></div>
             </form>
         </dialog>
-        <dialog class="form-dialog confirm-dialog" id="deleteDialog">
-            <div class="form-dialog-body">
-                <div class="form-dialog-header">
-                    <h3>Удаление записи</h3>
-                    <button type="button" class="form-dialog-close" data-close title="Закрыть">
-                        <i data-lucide="x"></i>
-                    </button>
-                </div>
 
-                <p class="confirm-text" id="deleteText"></p>
-                <div class="form-error" id="deleteError"></div>
-
-                <div class="form-dialog-actions">
-                    <button type="button" class="form-button secondary" data-close>Отмена</button>
-                    <button type="button" class="form-button danger" id="deleteConfirm">Удалить</button>
+        <dialog class="form-dialog" id="clientDialog">
+            <form class="form-dialog-body" id="clientForm">
+                <div class="form-dialog-header"><h3 id="clientTitle">Новый клиент</h3><button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button></div>
+                <div class="form-grid">
+                    <label class="form-field"><span>Фамилия</span><input name="surname" required maxlength="25"></label>
+                    <label class="form-field"><span>Имя</span><input name="name" required maxlength="25"></label>
+                    <label class="form-field"><span>Отчество</span><input name="patronymic" maxlength="25"></label>
                 </div>
-            </div>
+                <div class="form-error" id="clientFormError"></div>
+                <div class="form-dialog-actions"><button type="button" class="form-button secondary" data-close>Отмена</button><button type="submit" class="form-button primary" id="clientSubmit">Добавить</button></div>
+            </form>
         </dialog>
 
+        <dialog class="form-dialog" id="employeeDialog">
+            <form class="form-dialog-body" id="employeeForm">
+                <div class="form-dialog-header"><h3 id="employeeTitle">Новый сотрудник</h3><button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button></div>
+                <div class="form-grid">
+                    <label class="form-field"><span>Фамилия</span><input name="surname" required maxlength="25"></label>
+                    <label class="form-field"><span>Имя</span><input name="name" required maxlength="25"></label>
+                    <label class="form-field"><span>Отчество</span><input name="patronymic" maxlength="25"></label>
+                    <label class="form-field"><span>Оклад</span><input name="salary" type="number" min="0" step="0.01" required></label>
+                    <label class="form-field"><span>Должность</span><select name="position" required></select></label>
+                    <label class="form-field"><span>Город</span><select name="city" required></select></label>
+                    <label class="form-field"><span>Улица</span><select name="street" required></select></label>
+                    <label class="form-field"><span>Дом</span><input name="house" required maxlength="10"></label>
+                    <label class="form-field"><span>Квартира</span><input name="apartment" maxlength="10"></label>
+                    <label class="form-field"><span>Дата увольнения</span><input name="dismissalDate" type="date"></label>
+                </div>
+                <div class="form-error" id="employeeFormError"></div>
+                <div class="form-dialog-actions"><button type="button" class="form-button secondary" data-close>Отмена</button><button type="submit" class="form-button primary" id="employeeSubmit">Добавить</button></div>
+            </form>
+        </dialog>
+
+        <dialog class="form-dialog confirm-dialog" id="deleteDialog">
+            <div class="form-dialog-body">
+                <div class="form-dialog-header"><h3>Удаление записи</h3><button type="button" class="form-dialog-close" data-close title="Закрыть"><i data-lucide="x"></i></button></div>
+                <p class="confirm-text" id="deleteText"></p><div class="form-error" id="deleteError"></div>
+                <div class="form-dialog-actions"><button type="button" class="form-button secondary" data-close>Отмена</button><button type="button" class="form-button danger" id="deleteConfirm">Удалить</button></div>
+            </div>
+        </dialog>
     </main>
-    <script>
-        lucide.createIcons();
-    </script>
+
+    <script>lucide.createIcons();</script>
     <script type="module" src="/scripts/data-view.js"></script>
     <script type="module" src="/scripts/workplace-form.js"></script>
     <script type="module" src="/scripts/menu.js"></script>

@@ -1,13 +1,12 @@
+/* Input fields for client and employee forms */
 .form-field input {
     width: 100%;
     height: 40px;
     padding: 0 10px;
-
     background: #15182D;
     border: 1px solid var(--border);
     border-radius: 10px;
     outline: none;
-
     font-family: inherit;
     font-size: 13px;
     color: var(--text-primary);
