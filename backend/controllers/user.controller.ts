@@ -1,4 +1,4 @@
-import db from '../db.ts';
+import db, { queryAs } from '../db.ts';
 import type { Controller } from './controller.ts';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -43,20 +43,27 @@ class UserController implements Controller {
 
   async Me(req: any, res: any): Promise<any> {
     try {
-      const r = await db.query(
-        `SELECT l.id, l.login, l.email, l.client_id, l.employee_id, l.role,
-                c."Имя" AS name, c."Фамилия" AS surname, c."Отчество" AS patronymic
-         FROM "Логины" l LEFT JOIN public."Клиент" c ON c.id = l.client_id
-         WHERE l.id = $1`, [req.user.id]);
-      if (r.rows.length === 0) return res.status(401).json({ message: 'Пользователь не найден' });
-      const profile = r.rows[0];
-      if (profile.employee_id != null) {
-        const employee = await db.query(
-          `SELECT "Имя" AS name, "Фамилия" AS surname, "Отчество" AS patronymic
-           FROM public."Сотрудник" WHERE id = $1`, [profile.employee_id]);
-        if (employee.rows.length) Object.assign(profile, employee.rows[0]);
+      // app_user reads only the account and its linked IDs. Profile details are fetched
+      // under the authenticated application's database role, which has scoped grants.
+      const accountResult = await db.query(
+        `SELECT id, login, email, client_id, employee_id, role FROM "Логины" WHERE id = $1`,
+        [req.user.id]);
+      if (accountResult.rows.length === 0) return res.status(401).json({ message: 'Пользователь не найден' });
+
+      const profile = accountResult.rows[0];
+      let person: any = {};
+      if (profile.client_id != null) {
+        const result = await queryAs(req.user.role,
+          `SELECT "Имя" AS name, "Фамилия" AS surname, "Отчество" AS patronymic FROM public."Клиент" WHERE id = $1`,
+          [profile.client_id]);
+        person = result.rows[0] ?? {};
+      } else if (profile.employee_id != null) {
+        const result = await queryAs(req.user.role,
+          `SELECT "Имя" AS name, "Фамилия" AS surname, "Отчество" AS patronymic FROM public."Сотрудник" WHERE id = $1`,
+          [profile.employee_id]);
+        person = result.rows[0] ?? {};
       }
-      return res.json(profile);
+      return res.json({ ...profile, ...person });
     } catch (e) {
       return res.status(500).json({ message: `${e}` });
     }
@@ -108,6 +115,9 @@ class UserController implements Controller {
       params.push(req.user.id);
       await conn.query(`UPDATE "Логины" SET ${updates.join(', ')} WHERE id = $${params.length}`, params);
 
+      // Apply the application's scoped grants for the linked profile table, rather
+      // than requiring app_user to have unrestricted access to every client/employee.
+      await conn.query(`SET LOCAL ROLE ${conn.escapeIdentifier(req.user.role)}`);
       const values = [name.trim(), surname.trim(), patronymic?.trim() || null];
       if (row.client_id != null) {
         await conn.query(`UPDATE public."Клиент" SET "Имя" = $1, "Фамилия" = $2, "Отчество" = $3 WHERE id = $4`, [...values, row.client_id]);
