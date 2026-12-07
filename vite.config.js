@@ -4,6 +4,7 @@ const pages = {
     '/set-data': 'set-data',
     '/analytics': 'analytics',
     '/documents': 'documents',
+    '/settings': 'settings',
     '/': 'data-view'
 };
 

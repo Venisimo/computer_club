@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — Настройки профиля</title>
+    <link rel="stylesheet" href="/styles/data-view.css">
+    <link rel="stylesheet" href="/styles/menu.css">
+    <link rel="stylesheet" href="/styles/logout.css">
+    <link rel="stylesheet" href="/styles/account-settings.css">
+    <link rel="stylesheet" href="/styles/toast.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo"><i data-lucide="gamepad-2"></i><div class="logo-text"><h1>GameZone</h1><span>Компьютерный клуб</span></div></a>
+        <div class="profile-menu" id="profileMenu">
+            <button type="button" class="profile-button" id="profileButton" title="Профиль"><i data-lucide="user-round"></i></button>
+            <div class="profile-dropdown">
+                <button type="button" class="profile-dropdown-item" id="logoutButton"><i data-lucide="log-out"></i><span>Выйти</span></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="menu-bar" id="menuBar">
+        <div class="menu-item"><button type="button" class="menu-button">Разное</button><div class="menu-dropdown"><button type="button" class="menu-dropdown-item" onclick="location.reload()">Обновить страницу</button></div></div>
+        <div class="menu-item"><button type="button" class="menu-button">Документы</button><div class="menu-dropdown">
+            <a class="menu-dropdown-item" href="/documents?report=clients">Список клиентов</a>
+            <a class="menu-dropdown-item" href="/documents?report=employees">Список сотрудников</a>
+            <a class="menu-dropdown-item" href="/documents?report=workplaces">Список рабочих мест</a>
+        </div></div>
+        <div class="menu-item"><button type="button" class="menu-button" data-view="data">Просмотр данных</button></div>
+        <div class="menu-item" data-roles="role_admin"><button type="button" class="menu-button" data-view="analytics">Аналитика</button></div>
+        <div class="menu-item"><button type="button" class="menu-button active" data-view="settings">Настройки</button></div>
+    </nav>
+
+    <main class="main">
+        <div class="page-heading"><div><span class="page-subtitle">ЛИЧНЫЙ КАБИНЕТ</span><h2>Настройки профиля</h2><p>Измените логин, персональные данные и пароль.</p></div></main>
+
+        <section class="settings-page-card">
+            <form id="accountSettingsForm" class="settings-form">
+                <div class="settings-section">
+                    <h3>Персональные данные</h3>
+                    <div class="settings-grid">
+                        <label class="settings-field"><span>Логин</span><input name="login" autocomplete="username" required maxlength="50"></label>
+                        <label class="settings-field"><span>Имя</span><input name="name" autocomplete="given-name" required maxlength="25"></label>
+                        <label class="settings-field"><span>Фамилия</span><input name="surname" autocomplete="family-name" required maxlength="25"></label>
+                        <label class="settings-field"><span>Отчество</span><input name="patronymic" autocomplete="additional-name" maxlength="25"></label>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Смена пароля</h3>
+                    <p class="settings-hint">Оставьте поля пустыми, если менять пароль не нужно.</p>
+                    <div class="settings-grid">
+                        <label class="settings-field"><span>Текущий пароль</span><input name="currentPassword" type="password" autocomplete="current-password"></label>
+                        <label class="settings-field"><span>Новый пароль</span><input name="newPassword" type="password" autocomplete="new-password" minlength="4" maxlength="72"></label>
+                        <label class="settings-field"><span>Повторите новый пароль</span><input name="confirmPassword" type="password" autocomplete="new-password" minlength="4" maxlength="72"></label>
+                    </div>
+                </div>
+
+                <div class="form-error" id="accountSettingsError" role="alert"></div>
+                <div class="settings-actions">
+                    <a class="form-button secondary settings-cancel" href="/">Отмена</a>
+                    <button type="submit" class="form-button primary" id="accountSettingsSave">Сохранить</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script>lucide.createIcons();</script>
+    <script type="module" src="/scripts/menu.js"></script>
+    <script type="module" src="/scripts/logout.js"></script>
+    <script type="module" src="/scripts/account-settings.js"></script>
+</body>
+</html>
