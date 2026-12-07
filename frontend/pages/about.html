@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — О программе</title>
+    <link rel="stylesheet" href="/styles/data-view.css">
+    <link rel="stylesheet" href="/styles/menu.css">
+    <link rel="stylesheet" href="/styles/logout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo"><i data-lucide="gamepad-2"></i><div class="logo-text"><h1>GameZone</h1><span>Компьютерный клуб</span></div></a>
+        <div class="profile-menu" id="profileMenu"><button type="button" class="profile-button" id="profileButton" title="Профиль"><i data-lucide="user-round"></i></button><div class="profile-dropdown"><button type="button" class="profile-dropdown-item" id="logoutButton"><i data-lucide="log-out"></i><span>Выйти</span></button></div></div>
+    </header>
+    <nav class="menu-bar" id="menuBar"></nav>
+    <main class="main">
+        <div class="page-heading"><div><span class="page-subtitle">СПРАВКА</span><h2>О программе</h2><p>GameZone — информационная система компьютерного клуба.</p></div></div>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="gamepad-2"></i><span>Назначение</span></div>
+            <p>Система предназначена для работы с данными компьютерного клуба: клиентами, сотрудниками, сеансами, бронированиями, рабочими местами и справочниками. Интерфейс предоставляет просмотр, поиск, сортировку и, при наличии разрешений, управление записями.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="layers-3"></i><span>Основные разделы</span></div>
+            <p><strong>Просмотр данных</strong> — таблицы и операции с записями в рамках выданных прав.</p>
+            <p><strong>Документы</strong> — готовые отчёты и SQL-консоль для администратора.</p>
+            <p><strong>Аналитика</strong> — показатели и диаграммы для анализа работы клуба.</p>
+            <p><strong>Настройки профиля</strong> — изменение учётного логина и персональных данных, а также смена пароля.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="shield-check"></i><span>Доступ и безопасность</span></div>
+            <p>Доступные разделы и действия зависят от роли пользователя. Пароли хранятся в хешированном виде. Система использует ролевое разграничение доступа к данным базы.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="info"></i><span>Сведения</span></div>
+            <p>Учебный проект — курсовая работа по базам данных. Интерфейс: GameZone. Версия: учебная.</p>
+        </section>
+    </main>
+    <script>lucide.createIcons();</script>
+    <script type="module" src="/scripts/menu.js"></script>
+    <script type="module" src="/scripts/logout.js"></script>
+</body>
+</html>

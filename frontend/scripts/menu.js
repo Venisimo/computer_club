@@ -4,7 +4,7 @@ const table = (name, label, roles) => ({ label, href: `/?table=${name}`, table: 
 const report = (name, label) => ({ label, href: `/documents?report=${name}` });
 const SEPARATOR = { separator: true };
 
-// Единое меню для всех страниц. Пункт с items — выпадающий список, с href — обычная ссылка.
+// Единое меню приложения, рендерится на всех страницах.
 const MENU = [
     { label: 'Разное', items: [
         { label: 'Обновить страницу', action: 'reload' },
@@ -36,20 +36,26 @@ const MENU = [
     { label: 'Аналитика', href: '/analytics', page: 'analytics', roles: 'role_admin' },
     { label: 'Окно', items: [
         { label: 'Просмотр данных', href: '/' },
+        { label: 'Документы', href: '/documents' },
         { label: 'Аналитика', href: '/analytics', roles: 'role_admin' },
         SEPARATOR,
         { label: 'Во весь экран', action: 'fullscreen' }
     ] },
-    { label: 'Справка', items: [{ label: 'О программе', action: 'about' }] }
+    { label: 'Справка', items: [
+        { label: 'Руководство пользователя', href: '/user-guide', page: 'user-guide' },
+        { label: 'О программе', href: '/about', page: 'about' }
+    ] }
 ];
 
 const ACTIONS = {
     reload: () => location.reload(),
-    fullscreen: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(),
-    about: () => alert('GameZone — информационная система компьютерного клуба.\nКурсовая работа по базам данных.')
+    fullscreen: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
 };
 
-const PAGES = { '/': 'data', '/analytics': 'analytics', '/documents': 'documents' };
+const PAGES = {
+    '/': 'data', '/analytics': 'analytics', '/documents': 'documents', '/settings': 'settings',
+    '/user-guide': 'user-guide', '/about': 'about'
+};
 const current = PAGES[location.pathname];
 
 function roles(item) {
@@ -81,7 +87,6 @@ function closeMenu() {
 }
 
 document.addEventListener('click', event => {
-    // Кнопка-родитель выпадающего списка: открыть/закрыть
     const menuButton = event.target.closest('.menu-item > button.menu-button');
     if (menuButton) {
         const item = menuButton.closest('.menu-item');
@@ -91,7 +96,6 @@ document.addEventListener('click', event => {
         return;
     }
 
-    // Пункт-действие (обновить, во весь экран, о программе)
     const actionButton = event.target.closest('.menu-dropdown-item[data-action]');
     if (actionButton) {
         closeMenu();
@@ -99,7 +103,6 @@ document.addEventListener('click', event => {
         return;
     }
 
-    // Пункт-таблица: на странице данных переключаем вкладку без перезагрузки
     const tableLink = event.target.closest('.menu-dropdown-item[data-table]');
     if (tableLink) {
         const tab = document.querySelector(`.table-tab[data-table="${tableLink.dataset.table}"]`);
@@ -109,13 +112,11 @@ document.addEventListener('click', event => {
             tab.click();
         }
     }
-
     closeMenu();
 });
 
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
-// Переход на /?table=... с другой страницы
 if (current === 'data') {
     const name = new URLSearchParams(location.search).get('table');
     if (name) document.querySelector(`.table-tab[data-table="${name}"]`)?.click();

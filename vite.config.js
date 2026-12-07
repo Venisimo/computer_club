@@ -5,6 +5,8 @@ const pages = {
     '/analytics': 'analytics',
     '/documents': 'documents',
     '/settings': 'settings',
+    '/user-guide': 'user-guide',
+    '/about': 'about',
     '/': 'data-view'
 };
 

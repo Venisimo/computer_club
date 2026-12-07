@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameZone — Руководство пользователя</title>
+    <link rel="stylesheet" href="/styles/data-view.css">
+    <link rel="stylesheet" href="/styles/menu.css">
+    <link rel="stylesheet" href="/styles/logout.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo"><i data-lucide="gamepad-2"></i><div class="logo-text"><h1>GameZone</h1><span>Компьютерный клуб</span></div></a>
+        <div class="profile-menu" id="profileMenu"><button type="button" class="profile-button" id="profileButton" title="Профиль"><i data-lucide="user-round"></i></button><div class="profile-dropdown"><button type="button" class="profile-dropdown-item" id="logoutButton"><i data-lucide="log-out"></i><span>Выйти</span></button></div></div>
+    </header>
+    <nav class="menu-bar" id="menuBar"></nav>
+    <main class="main">
+        <div class="page-heading"><div><span class="page-subtitle">СПРАВКА</span><h2>Руководство пользователя</h2><p>Краткое описание основных возможностей GameZone.</p></div></div>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="log-in"></i><span>Вход в систему</span></div>
+            <p>Откройте страницу входа и введите логин и пароль. Для работы с защищёнными разделами необходимо войти в учётную запись. Если вы ещё не зарегистрированы, воспользуйтесь регистрацией.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="database"></i><span>Просмотр данных</span></div>
+            <p>Откройте раздел «Просмотр данных» и выберите нужную таблицу на панели вкладок. Введите текст в поле поиска, чтобы отфильтровать строки. Нажмите на заголовок столбца для сортировки; повторное нажатие меняет направление сортировки. Кнопка экспорта сохраняет отображаемые данные в файл.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="square-pen"></i><span>Добавление и редактирование</span></div>
+            <p>Если для вашей роли доступно управление выбранной таблицей, используйте кнопку «Добавить». Для изменения существующей записи нажмите значок карандаша в её строке. Заполните форму и нажмите «Сохранить». Доступные операции зависят от прав учётной записи.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="trash-2"></i><span>Удаление записей</span></div>
+            <p>Нажмите значок корзины рядом с записью и подтвердите удаление. Если запись используется другими данными, система запретит удаление и покажет причину.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="file-text"></i><span>Документы и SQL</span></div>
+            <p>В разделе «Документы» выберите готовый отчёт. Для администратора открывается SQL-консоль с запросом, который можно изменить и выполнить. Результат отображается на странице. Доступ к SQL ограничен ролью администратора.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="chart-no-axes-column-increasing"></i><span>Аналитика</span></div>
+            <p>Раздел «Аналитика» показывает сводные показатели и диаграммы за выбранный период. Можно задать даты, выбрать быстрый период, включить автообновление и выгрузить отчёт.</p>
+        </section>
+
+        <section class="table-navigation">
+            <div class="navigation-heading"><i data-lucide="user-round-cog"></i><span>Профиль и настройки</span></div>
+            <p>Нажмите на значок пользователя и выберите «Настройки профиля». На отдельной странице можно изменить логин, имя, фамилию и отчество. Для смены пароля укажите текущий пароль и дважды введите новый. Кнопка «Выйти» завершает текущий сеанс.</p>
+        </section>
+    </main>
+    <script>lucide.createIcons();</script>
+    <script type="module" src="/scripts/menu.js"></script>
+    <script type="module" src="/scripts/logout.js"></script>
+</body>
+</html>
