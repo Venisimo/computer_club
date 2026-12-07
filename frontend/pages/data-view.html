@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="/styles/data-view.css">
     <link rel="stylesheet" href="/styles/database-table.css">
     <link rel="stylesheet" href="/styles/menu.css">
-
+    <link rel="stylesheet" href="/styles/logout.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -28,15 +28,17 @@
             </div>
         </a>
 
-        <div class="header-right">
-            <span class="admin-label">
-                <i data-lucide="shield-check"></i>
-                Панель управления
-            </span>
-
-            <button class="profile-button" title="Профиль">
+        <div class="profile-menu" id="profileMenu">
+            <button type="button" class="profile-button" id="profileButton" title="Профиль">
                 <i data-lucide="user-round"></i>
             </button>
+
+            <div class="profile-dropdown">
+                <button type="button" class="profile-dropdown-item" id="logoutButton">
+                    <i data-lucide="log-out"></i>
+                    Выйти
+                </button>
+            </div>
         </div>
     </header>
 
@@ -348,6 +350,6 @@
     <script type="module" src="/scripts/data-view.js"></script>
     <script type="module" src="/scripts/menu.js"></script>
     <script type="module" src="/scripts/export.js"></script>
-
+    <script type="module" src="/scripts/logout.js"></script>
 </body>
 </html>

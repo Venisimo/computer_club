@@ -15,6 +15,10 @@ class UserApi extends BaseApi<User> {
   me() {
     return request<User>('/users/me');
   }
+  
+  logout() {
+    return request<{ message: string }>('/users/logout', 'POST');
+  }
 
 }
 

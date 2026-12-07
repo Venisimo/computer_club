@@ -35,4 +35,6 @@ router.post('/auth', (req: any, res: any, next: any) => {
 
 router.get('/me', requireAuth, (req, res) => controller.Me(req, res));
 
+router.post('/logout', (req, res) => controller.Logout(req, res));
+
 export default router;

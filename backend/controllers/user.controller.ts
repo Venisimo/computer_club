@@ -70,6 +70,16 @@ class UserController implements Controller {
     }
   }
 
+  async Logout(req: any, res: any): Promise<any> {
+    res.clearCookie('token', {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+    });
+    
+    return res.json({ message: 'Вы вышли из системы' });
+  }
+
   async Get(req: any, res: any): Promise<any> {
     // Implementation for getting a user
   }
