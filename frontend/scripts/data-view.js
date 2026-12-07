@@ -1,10 +1,15 @@
+import { clientApi } from '../../api/client.api.ts';
+import { employeeApi } from '../../api/employee.api.ts';
+import { workplaceApi } from '../../api/workplace.api.ts';
+import { sqlApi } from '../../api/sql.api.ts';
 import { guard } from './guard.js';
+
 guard('home');
 
 const tables = {
     workplaces: {
-        title: 'Рабочие места',
-        endpoint: '/workplaces',
+        title: 'Рабочие места', 
+        api: workplaceApi,
         records: [],
         columns: [
             ['id', 'ID'], ['Статус', 'Статус'], ['Тариф', 'Тариф'],
@@ -14,7 +19,7 @@ const tables = {
     },
     employees: {
         title: 'Сотрудники',
-        endpoint: '/employees',
+        api: employeeApi,
         records: [],
         columns: [
             ['id', 'ID'], ['Фамилия', 'Фамилия'], ['Имя', 'Имя'], ['Отчество', 'Отчество'],
@@ -24,7 +29,7 @@ const tables = {
     },
     clients: {
         title: 'Клиенты',
-        endpoint: '/clients',
+        api: clientApi,
         records: [],
         columns: [['id', 'ID'], ['Фамилия', 'Фамилия'], ['Имя', 'Имя'], ['Отчество', 'Отчество']]
     },
@@ -130,17 +135,13 @@ function renderRecords() {
 
 async function loadTable(tableName) {
     const table = tables[tableName];
-    if (!table.endpoint || table.loaded) return;
+    if (!table.api || table.loaded) return;
 
     table.loading = true;
     renderRecords();
 
     try {
-        const response = await fetch(`/api/v1${table.endpoint}`);
-        const data = await response.json().catch(() => ({ message: 'Ошибка ответа сервера' }));
-
-        if (!response.ok) throw new Error(data.message || 'Не удалось загрузить данные');
-
+        const data = await table.api.getAll();
         table.records = Array.isArray(data) ? data : [];
         table.loaded = true;
     } catch (error) {
@@ -181,14 +182,7 @@ async function runSql() {
     showSqlMessage('Выполнение...');
 
     try {
-        const response = await fetch('/api/v1/sql', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ query })
-        });
-        const data = await response.json().catch(() => ({ message: 'Ошибка ответа сервера' }));
-
-        if (!response.ok) throw new Error(data.message || 'Ошибка выполнения запроса');
+        const data = await sqlApi.run(query);
 
         if (data.columns.length === 0) {
             sqlResultData = null;

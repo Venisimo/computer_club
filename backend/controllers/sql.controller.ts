@@ -23,18 +23,14 @@ class SqlController implements Controller {
         }
     }
     async Create(req: any, res: any): Promise<any> {
-    // Implementation for getting a user
     }
     async Get(req: any, res: any): Promise<any> {
-    // Implementation for getting a user
     }
 
     async Update(req: any, res: any): Promise<any> {
-        // Implementation for updating a user
     }
 
     async Delete(req: any, res: any): Promise<any> {
-        // Implementation for deleting a user
     }
     }
 

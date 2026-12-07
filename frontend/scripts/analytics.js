@@ -1,4 +1,5 @@
-// Дашборд «Аналитика». Графики — Chart.js, экспорт в PDF — jsPDF (оба подключены в HTML через CDN).
+import { analyticsApi } from '../../api/analytics.api.ts';
+
 
 const COLORS = ['#9B5CFF', '#45D483', '#FFCA69', '#FF7897', '#5CB8FF', '#C4A5FF', '#FF9F5C'];
 const STATUS_COLORS = {
@@ -46,16 +47,8 @@ async function loadAnalytics() {
     loading = true;
     setStatus('Обновление...');
 
-    try {
-        const params = new URLSearchParams();
-        if (fromInput.value) params.set('from', fromInput.value);
-        if (toInput.value) params.set('to', toInput.value);
-
-        const response = await fetch(`/api/v1/analytics?${params}`);
-        const data = await response.json().catch(() => ({ message: 'Ошибка ответа сервера' }));
-
-        if (!response.ok) throw new Error(data.message || 'Не удалось загрузить аналитику');
-
+   try {
+        const data = await analyticsApi.get({ from: fromInput.value, to: toInput.value });
         lastData = data;
         render(data);
         setStatus(`Обновлено: ${new Date().toLocaleTimeString('ru-RU')}`);
@@ -66,9 +59,7 @@ async function loadAnalytics() {
     }
 }
 
-/* =========================
-   Отрисовка
-========================= */
+// Отрисовка
 
 function baseOptions(extra = {}) {
     return {
