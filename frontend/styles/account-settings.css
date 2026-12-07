@@ -79,8 +79,66 @@
     text-decoration: none;
 }
 
+.settings-actions .form-button {
+    min-width: 118px;
+    height: 42px;
+    justify-content: center;
+}
+
+.settings-actions .form-button.primary {
+    background: linear-gradient(135deg, #713EFF, #5230D9);
+    border: 1px solid #8054FF;
+    color: #FFFFFF;
+}
+
+.settings-actions .form-button.primary:hover {
+    background: linear-gradient(135deg, #8055FF, #6136EC);
+    box-shadow: 0 4px 15px rgba(108, 59, 255, 0.32);
+}
+
+.settings-actions .form-button.primary:active {
+    transform: translateY(1px);
+}
+
+.settings-actions .form-button.secondary {
+    background: #15182D;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.settings-actions .form-button.secondary:hover {
+    color: var(--text-primary);
+    border-color: var(--border-hover);
+    background: var(--card-hover);
+}
+
+/* Окно ошибки в том же стиле, что и остальные ошибки приложения */
+#accountSettingsError:not(:empty) {
+    min-height: 42px;
+    margin-top: 18px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+
+    background: #2B1620;
+    border: 1px solid #6B2A3D;
+    border-radius: 10px;
+
+    font-size: 12px;
+    line-height: 1.4;
+    color: #FF7897;
+}
+
 @media (max-width: 600px) {
     .settings-grid {
         grid-template-columns: 1fr;
+    }
+
+    .settings-actions {
+        width: 100%;
+    }
+
+    .settings-actions .form-button {
+        flex: 1;
     }
 }
