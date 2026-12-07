@@ -211,10 +211,32 @@ body {
 
 .table-tabs {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
+
+    overflow-x: auto;
+    padding-bottom: 12px;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-hover) transparent;
 }
 
+.table-tabs::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-tabs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.table-tabs::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+    border-radius: 4px;
+}
+
+.table-tabs::-webkit-scrollbar-thumb:hover {
+    background: var(--purple);
+}
 .table-tab {
     display: flex;
     align-items: center;
@@ -715,4 +737,59 @@ body {
         align-items: flex-start;
         flex-direction: column;
     }
+}
+
+/* =========================
+   SQL-консоль
+========================= */
+
+.sql-console {
+    padding: 23px;
+    margin-bottom: 35px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.sql-console textarea {
+    
+    width: 100%;
+    padding: 13px;
+    resize: none;
+    background: #15182D;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.sql-console textarea:focus {
+    border-color: var(--purple);
+}
+
+.sql-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+.sql-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.sql-message {
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #10271F;
+    color: #55DB91;
+}
+
+.sql-message.error {
+    background: #2B1620;
+    color: #FF7897;
 }

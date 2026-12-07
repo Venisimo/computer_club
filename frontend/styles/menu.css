@@ -1,0 +1,104 @@
+/* =========================
+   Главное меню
+========================= */
+
+.menu-bar {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    height: 42px;
+    padding: 0 6%;
+
+    background: #0D1022;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-item {
+    position: relative;
+}
+
+.menu-button {
+    height: 42px;
+    padding: 0 14px;
+
+    background: transparent;
+    border: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.menu-button:hover,
+.menu-item.open > .menu-button {
+    background: var(--card-hover);
+    color: var(--text-primary);
+}
+
+.menu-button.active {
+    color: white;
+    box-shadow: inset 0 -2px 0 var(--purple-light);
+}
+
+.menu-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    display: none;
+    min-width: 220px;
+    padding: 6px;
+
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.menu-item.open > .menu-dropdown {
+    display: block;
+}
+
+.menu-dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--text-primary);
+
+    cursor: pointer;
+}
+
+.menu-dropdown-item:hover {
+    background: #211B3C;
+    color: #C5A4FF;
+}
+
+.menu-separator {
+    height: 1px;
+    margin: 6px 4px;
+    background: var(--border);
+}
+
+@media (max-width: 768px) {
+    .menu-bar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 0 8px;
+    }
+}

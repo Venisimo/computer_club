@@ -4,190 +4,85 @@ guard('home');
 const tables = {
     workplaces: {
         title: 'Рабочие места',
-        icon: 'monitor',
-        records: [
-            {
-                id: 1,
-                name: 'Рабочее место №1',
-                category: 'VIP',
-                status: 'Свободно',
-                image: '../assets/images/vip.jpg',
-                cpu: 'Intel Core i7-13700KF',
-                gpu: 'NVIDIA GeForce RTX 4070',
-                ram: '32 GB DDR5',
-                storage: '1 TB SSD',
-                monitor: '27" 2560x1440, 165 Hz',
-                price: '180 ₽ / час'
-            },
-            {
-                id: 2,
-                name: 'Рабочее место №2',
-                category: 'Standard',
-                status: 'Занято',
-                image: '../assets/images/standard.jpg',
-                cpu: 'AMD Ryzen 5 5600X',
-                gpu: 'NVIDIA GeForce RTX 3060',
-                ram: '16 GB DDR4',
-                storage: '512 GB SSD',
-                monitor: '24" 1920x1080, 144 Hz',
-                price: '100 ₽ / час'
-            },
-            {
-                id: 3,
-                name: 'Рабочее место №3',
-                category: 'Standard',
-                status: 'Ремонт',
-                image: '../assets/images/standard.jpg',
-                cpu: 'Intel Core i5-12400F',
-                gpu: 'NVIDIA GeForce RTX 3060',
-                ram: '16 GB DDR4',
-                storage: '512 GB SSD',
-                monitor: '24" 1920x1080, 144 Hz',
-                price: '100 ₽ / час'
-            }
+        endpoint: '/workplaces',
+        records: [],
+        columns: [
+            ['id', 'ID'], ['Статус', 'Статус'], ['Тариф', 'Тариф'],
+            ['Материнская плата', 'Материнская плата'], ['Оперативная память', 'Оперативная память'],
+            ['Процессор', 'Процессор'], ['Мышь', 'Мышь'], ['Клавиатура', 'Клавиатура']
         ]
     },
-
-    clients: {
-        title: 'Клиенты',
-        records: []
-    },
-
-    sessions: {
-        title: 'Сеансы',
-        records: []
-    },
-
-    tariffs: {
-        title: 'Тарифы',
-        records: []
-    },
-
     employees: {
         title: 'Сотрудники',
-        records: []
+        endpoint: '/employees',
+        records: [],
+        columns: [
+            ['id', 'ID'], ['Фамилия', 'Фамилия'], ['Имя', 'Имя'], ['Отчество', 'Отчество'],
+            ['Оклад', 'Оклад'], ['Должность', 'Должность'], ['Город', 'Город'],
+            ['Улица', 'Улица'], ['Дом', 'Дом'], ['Квартира', 'Квартира'], ['Дата увольнения', 'Дата увольнения']
+        ]
+    },
+    clients: {
+        title: 'Клиенты',
+        endpoint: '/clients',
+        records: [],
+        columns: [['id', 'ID'], ['Фамилия', 'Фамилия'], ['Имя', 'Имя'], ['Отчество', 'Отчество']]
     },
 
-    positions: {
-        title: 'Должности',
-        records: []
-    },
-
-    bookings: {
-        title: 'Бронирования',
-        records: []
-    },
-
-    equipment: {
-        title: 'Оборудование',
-        records: []
-    }
+    sessions: { title: 'Сеансы', records: [], columns: [] },
+    tariffs: { title: 'Тарифы', records: [], columns: [] },
+    positions: { title: 'Должности', records: [], columns: [] },
+    bookings: { title: 'Бронирования', records: [], columns: [] },
+    equipment: { title: 'Оборудование', records: [], columns: [] }
 };
 
 let currentTable = 'workplaces';
+let sqlResultData = null;
 
 const recordsContainer = document.getElementById('recordsContainer');
 const tableTitle = document.getElementById('tableTitle');
 const recordCount = document.getElementById('recordCount');
 const searchInput = document.getElementById('searchInput');
 
+function escapeHtml(value) {
+    if (value === null || value === undefined || value === '') return '—';
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+        return escapeHtmlText(value.slice(0, 10).split('-').reverse().join('.'));
+    }
+    return escapeHtmlText(String(value));
+}
 
-function createWorkplaceCard(workplace) {
-    const statusClass = {
-        'Свободно': 'available',
-        'Занято': 'occupied',
-        'Ремонт': 'repair'
-    };
+function escapeHtmlText(value) {
+    return value
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+}
+
+function createDatabaseTable(table, records) {
+    if (table.columns.length === 0) return '';
+
+    const headers = table.columns.map(([, label]) => `<th>${escapeHtmlText(label)}</th>`).join('');
+    const rows = records.map(record => `
+        <tr>
+            ${table.columns.map(([key]) => `<td data-label="${escapeHtmlText(table.columns.find(([columnKey]) => columnKey === key)?.[1] || key)}">${escapeHtml(record[key])}</td>`).join('')}
+        </tr>
+    `).join('');
 
     return `
-        <article class="record-card">
-
-            <div class="record-image">
-                <img src="${workplace.image}" alt="${workplace.name}">
-
-                <span class="workplace-category">
-                    ${workplace.category}
-                </span>
-            </div>
-
-            <div class="record-info">
-
-                <div class="record-heading">
-                    <div>
-                        <h4>${workplace.name}</h4>
-                        <span class="record-id">ID: ${workplace.id}</span>
-                    </div>
-
-                    <span class="record-status ${statusClass[workplace.status]}">
-                        <span></span>
-                        ${workplace.status}
-                    </span>
-                </div>
-
-                <div class="specifications">
-
-                    <div class="specification">
-                        <i data-lucide="cpu"></i>
-                        <div>
-                            <span>Процессор</span>
-                            <strong>${workplace.cpu}</strong>
-                        </div>
-                    </div>
-
-                    <div class="specification">
-                        <i data-lucide="monitor"></i>
-                        <div>
-                            <span>Видеокарта</span>
-                            <strong>${workplace.gpu}</strong>
-                        </div>
-                    </div>
-
-                    <div class="specification">
-                        <i data-lucide="memory-stick"></i>
-                        <div>
-                            <span>Оперативная память</span>
-                            <strong>${workplace.ram}</strong>
-                        </div>
-                    </div>
-
-                    <div class="specification">
-                        <i data-lucide="hard-drive"></i>
-                        <div>
-                            <span>Накопитель</span>
-                            <strong>${workplace.storage}</strong>
-                        </div>
-                    </div>
-
-                    <div class="specification">
-                        <i data-lucide="screen-share"></i>
-                        <div>
-                            <span>Монитор</span>
-                            <strong>${workplace.monitor}</strong>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="record-footer">
-                    <div class="workplace-price">
-                        <span>Стоимость</span>
-                        <strong>${workplace.price}</strong>
-                    </div>
-
-                    <button class="details-button" data-id="${workplace.id}">
-                        Подробнее
-                        <i data-lucide="arrow-right"></i>
-                    </button>
-                </div>
-
-            </div>
-        </article>
+        <div class="database-table-wrap">
+            <table class="database-table">
+                <thead><tr>${headers}</tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>
     `;
 }
 
-
 function renderRecords() {
-    const table = tables[currentTable];
+    const table = sqlResultData ?? tables[currentTable];
     const searchValue = searchInput.value.toLowerCase().trim();
 
     tableTitle.textContent = table.title;
@@ -198,33 +93,34 @@ function renderRecords() {
 
     recordCount.textContent = `${filteredRecords.length} записей`;
 
-    if (filteredRecords.length === 0) {
+    if (table.loading) {
         recordsContainer.innerHTML = `
-            <div class="empty-state">
-                <i data-lucide="database"></i>
-                <h3>${table.records.length === 0
-                    ? 'Данные пока не добавлены'
-                    : 'Ничего не найдено'}</h3>
-                <p>${table.records.length === 0
-                    ? 'Для этой таблицы пока нет демонстрационных записей.'
-                    : 'Попробуйте изменить поисковый запрос.'}</p>
-            </div>
+            <div class="empty-state"><i data-lucide="loader-circle"></i><h3>Загрузка данных...</h3></div>
         `;
-
         lucide.createIcons();
         return;
     }
 
-    if (currentTable === 'workplaces') {
-        recordsContainer.innerHTML = filteredRecords
-            .map(createWorkplaceCard)
-            .join('');
+    if (filteredRecords.length === 0) {
+        recordsContainer.innerHTML = `
+            <div class="empty-state">
+                <i data-lucide="database"></i>
+                <h3>${table.records.length === 0 ? 'Данные не найдены' : 'Ничего не найдено'}</h3>
+                <p>${table.records.length === 0 ? 'В таблице нет записей.' : 'Попробуйте изменить поисковый запрос.'}</p>
+            </div>
+        `;
+        lucide.createIcons();
+        return;
+    }
+
+    if (sqlResultData || ['workplaces', 'employees', 'clients'].includes(currentTable)) {
+        recordsContainer.innerHTML = createDatabaseTable(table, filteredRecords);
     } else {
         recordsContainer.innerHTML = `
             <div class="empty-state">
                 <i data-lucide="database"></i>
                 <h3>Формат отображения не настроен</h3>
-                <p>Для таблицы «${table.title}» нужно добавить собственные карточки.</p>
+                <p>Для таблицы «${table.title}» нужно добавить собственные поля.</p>
             </div>
         `;
     }
@@ -232,47 +128,98 @@ function renderRecords() {
     lucide.createIcons();
 }
 
+async function loadTable(tableName) {
+    const table = tables[tableName];
+    if (!table.endpoint || table.loaded) return;
+
+    table.loading = true;
+    renderRecords();
+
+    try {
+        const response = await fetch(`/api/v1${table.endpoint}`);
+        const data = await response.json().catch(() => ({ message: 'Ошибка ответа сервера' }));
+
+        if (!response.ok) throw new Error(data.message || 'Не удалось загрузить данные');
+
+        table.records = Array.isArray(data) ? data : [];
+        table.loaded = true;
+    } catch (error) {
+        table.records = [];
+        table.error = error.message;
+    } finally {
+        table.loading = false;
+        renderRecords();
+    }
+}
 
 document.querySelectorAll('.table-tab').forEach(tab => {
     tab.addEventListener('click', () => {
-        document.querySelector('.table-tab.active')
-            ?.classList.remove('active');
-
+        document.querySelector('.table-tab.active')?.classList.remove('active');
         tab.classList.add('active');
-
         currentTable = tab.dataset.table;
-
+        sqlResultData = null;
         searchInput.value = '';
-
         renderRecords();
+        loadTable(currentTable);
     });
 });
 
-
 searchInput.addEventListener('input', renderRecords);
 
+const sqlInput = document.getElementById('sqlInput');
+const sqlRunButton = document.getElementById('sqlRunButton');
+const sqlResult = document.getElementById('sqlResult');
 
-recordsContainer.addEventListener('click', (event) => {
-    const button = event.target.closest('.details-button');
+function showSqlMessage(text, isError = false) {
+    sqlResult.innerHTML = `<div class="sql-message ${isError ? 'error' : ''}">${escapeHtmlText(text)}</div>`;
+}
 
-    if (!button) return;
+async function runSql() {
+    const query = sqlInput.value.trim();
+    if (!query) return;
 
-    const workplace = tables.workplaces.records.find(
-        record => record.id === Number(button.dataset.id)
-    );
+    showSqlMessage('Выполнение...');
 
-    if (!workplace) return;
+    try {
+        const response = await fetch('/api/v1/sql', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query })
+        });
+        const data = await response.json().catch(() => ({ message: 'Ошибка ответа сервера' }));
 
-    alert(
-        `Рабочее место №${workplace.id}\n\n` +
-        `Процессор: ${workplace.cpu}\n` +
-        `Видеокарта: ${workplace.gpu}\n` +
-        `Оперативная память: ${workplace.ram}\n` +
-        `Накопитель: ${workplace.storage}\n` +
-        `Монитор: ${workplace.monitor}\n` +
-        `Статус: ${workplace.status}`
-    );
+        if (!response.ok) throw new Error(data.message || 'Ошибка выполнения запроса');
+
+        if (data.columns.length === 0) {
+            sqlResultData = null;
+            showSqlMessage(`Запрос выполнен. Затронуто строк: ${data.rowCount ?? 0}`);
+        } else {
+            sqlResultData = {
+                title: 'Результат запроса',
+                records: data.rows,
+                columns: data.columns.map(name => [name, name])
+            };
+            searchInput.value = '';
+            showSqlMessage(`Запрос выполнен. Строк: ${data.rows.length}`);
+            renderRecords();
+        }
+
+        // после изменения данных заставляем вкладки подгрузиться заново
+        Object.values(tables).forEach(t => { t.loaded = false; });
+        loadTable(currentTable);
+    } catch (error) {
+        showSqlMessage(error.message, true);
+    }
+}
+
+sqlRunButton.addEventListener('click', runSql);
+sqlInput.addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') runSql();
 });
 
 renderRecords();
+loadTable(currentTable);
 
+export function getExportContext() {
+    return { tables, currentTable };
+}

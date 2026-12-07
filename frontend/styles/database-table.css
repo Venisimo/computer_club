@@ -1,0 +1,58 @@
+/* =========================
+   Таблица базы данных
+========================= */
+
+.database-table-wrap {
+    grid-column: 1 / -1;
+    width: 100%;
+    overflow-x: auto;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.database-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.database-table th,
+.database-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.database-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #171A32;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.database-table td {
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.database-table tbody tr {
+    transition: background 0.15s;
+}
+
+.database-table tbody tr:hover {
+    background: var(--card-hover);
+}
+
+.database-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .database-table {
+        min-width: 900px;
+    }
+}
