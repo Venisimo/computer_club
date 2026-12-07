@@ -25,28 +25,7 @@
         </div>
     </header>
 
-    <nav class="menu-bar" id="menuBar">
-        <div class="menu-item"><button type="button" class="menu-button">Разное</button><div class="menu-dropdown">
-            <button type="button" class="menu-dropdown-item" onclick="location.reload()">Обновить страницу</button>
-        </div></div>
-        <div class="menu-item"><button type="button" class="menu-button">Документы</button><div class="menu-dropdown">
-            <a class="menu-dropdown-item" href="/documents?report=clients">Список клиентов</a>
-            <a class="menu-dropdown-item" href="/documents?report=employees">Список сотрудников</a>
-            <a class="menu-dropdown-item" href="/documents?report=workplaces">Список рабочих мест</a>
-        </div></div>
-        <div class="menu-item"><button type="button" class="menu-button"><i data-lucide="book-text"></i>Справочники</button><div class="menu-dropdown">
-            <button type="button" class="menu-dropdown-item" data-select-table="tariffs">Тарифы</button><button type="button" class="menu-dropdown-item" data-select-table="streets">Улицы</button>
-            <button type="button" class="menu-dropdown-item" data-select-table="units">Единицы измерения</button><button type="button" class="menu-dropdown-item" data-select-table="memory-types">Типы памяти</button>
-            <button type="button" class="menu-dropdown-item" data-select-table="form-factors">Форм-факторы</button><button type="button" class="menu-dropdown-item" data-select-table="sockets">Сокеты</button>
-        </div></div>
-        <div class="menu-item"><button type="button" class="menu-button active" data-view="data">Просмотр данных</button></div>
-        <div class="menu-item" data-roles="role_admin"><button type="button" class="menu-button" data-view="analytics">Аналитика</button></div>
-        <div class="menu-item"><button type="button" class="menu-button">Окно</button><div class="menu-dropdown">
-            <a class="menu-dropdown-item" href="/">Просмотр данных</a><a class="menu-dropdown-item" href="/analytics">Аналитика</a><div class="menu-separator"></div>
-            <button type="button" class="menu-dropdown-item" onclick="document.documentElement.requestFullscreen?.()">Во весь экран</button>
-        </div></div>
-        <div class="menu-item"><button type="button" class="menu-button">Справка</button><div class="menu-dropdown"><button type="button" class="menu-dropdown-item">О программе</button></div></div>
-    </nav>
+    <nav class="menu-bar" id="menuBar"></nav>
 
     <main class="main">
         <div class="page-heading"><div><span class="page-subtitle">УПРАВЛЕНИЕ БАЗОЙ ДАННЫХ</span><h2>Просмотр данных</h2><p>Информация обо всех объектах компьютерного клуба</p></div></div>
@@ -80,7 +59,7 @@
             <div class="content-header"><div class="content-title"><h3 id="tableTitle">Рабочие места</h3><span id="recordCount">0 записей</span></div>
                 <div class="content-actions"><button class="details-button" id="addButton" hidden><i data-lucide="plus"></i>Добавить</button>
                     <div class="search-box"><i data-lucide="search"></i><input type="text" id="searchInput" placeholder="Поиск..."></div>
-                    <button class="details-button" id="exportButton" title="Экспортировать в CSV"><i data-lucide="download"></i>Экспорт</button>
+                    <button class="details-button" id="exportButton" title="Экспортировать таблицу"><i data-lucide="download"></i>Экспорт</button>
                     <button class="details-button" id="filterButton"><i data-lucide="list-filter"></i>Все</button>
                 </div>
             </div><div class="records-container" id="recordsContainer"></div>

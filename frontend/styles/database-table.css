@@ -107,3 +107,37 @@
         min-width: 900px;
     }
 }
+
+
+/* Меню выбора формата экспорта */
+.export-menu {
+    position: fixed;
+    z-index: 50;
+    min-width: 160px;
+    padding: 6px;
+    background: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.export-menu[hidden] { display: none; }
+
+.export-menu button {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.export-menu button:hover {
+    background: #211B3C;
+    color: #C5A4FF;
+}

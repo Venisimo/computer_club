@@ -24,6 +24,18 @@ const titleElement = document.getElementById('documentTitle');
 const consoleElement = document.querySelector('.documents-console');
 const noAccessElement = document.getElementById('noSqlAccess');
 
+let currentReport = null;
+let lastResult = null;
+
+export function getExportContext() {
+    return {
+        name: currentReport ?? 'sql_query',
+        title: titleElement.textContent,
+        columns: (lastResult?.columns ?? []).map(column => [column, column]),
+        rows: lastResult?.rows ?? []
+    };
+}
+
 function setMessage(message, isError = false) {
     messageElement.className = `sql-message${isError ? ' error' : ''}`;
     messageElement.textContent = message;
@@ -32,6 +44,8 @@ function setMessage(message, isError = false) {
 function selectReport(reportId, updateUrl = true) {
     const report = reports[reportId];
     if (!report) return;
+    currentReport = reportId;
+    lastResult = null;
     titleElement.textContent = report.title;
     sqlInput.value = report.query;
     resultElement.replaceChildren();
@@ -43,6 +57,7 @@ function selectReport(reportId, updateUrl = true) {
 
 function renderResult(data) {
     resultElement.replaceChildren();
+    lastResult = data.columns?.length ? data : null;
     if (!data.columns?.length) {
         setMessage(`Запрос выполнен. Затронуто строк: ${data.rowCount ?? 0}`);
         return;
@@ -83,6 +98,7 @@ async function runQuery() {
         return;
     }
     runButton.disabled = true;
+    lastResult = null;
     resultElement.replaceChildren();
     setMessage('Выполнение запроса...');
     try {

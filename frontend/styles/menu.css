@@ -22,8 +22,13 @@
 }
 
 .menu-button {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
     height: 42px;
     padding: 0 14px;
+    line-height: 1.2;
+    text-decoration: none;
 
     background: transparent;
     border: none;
@@ -68,8 +73,11 @@
 
 .menu-dropdown-item {
     display: block;
+    box-sizing: border-box;
     width: 100%;
     padding: 9px 12px;
+    line-height: 1.2;
+    text-decoration: none;
 
     background: transparent;
     border: none;

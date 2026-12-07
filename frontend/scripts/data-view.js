@@ -161,7 +161,10 @@ searchInput.addEventListener('input', renderRecords);
 renderRecords();
 loadTable(currentTable);
 
-export function getExportContext() { return { tables, currentTable }; }
+export function getExportContext() {
+    const table = tables[currentTable];
+    return { tables, currentTable, name: currentTable, title: table.title, columns: table.columns, rows: table.records };
+}
 export function reloadCurrentTable() {
     const table = tables[currentTable];
     table.loaded = false;
