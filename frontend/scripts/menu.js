@@ -1,64 +1,36 @@
+// Load explicit read-only table controllers alongside the existing data view.
+import './table-data-view.js';
+
 import { applyRoles } from './guard.js';
+import { initPreferences } from './preferences.js';
 
 const table = (name, label, roles) => ({ label, href: `/?table=${name}`, table: name, roles });
 const report = (name, label) => ({ label, href: `/documents?report=${name}` });
 const SEPARATOR = { separator: true };
 
-// Shared navigation. Documents are restricted because they include PII and SQL tools.
 const MENU = [
-    { label: 'Разное', items: [
-        { label: 'Обновить страницу', action: 'reload' },
-        { label: 'SQL-консоль', href: '/documents', roles: 'role_admin' }
-    ] },
-    { label: 'Документы', page: 'documents', roles: 'role_admin', items: [
-        report('clients', 'Список клиентов'), report('employees', 'Список сотрудников'), report('workplaces', 'Список рабочих мест')
-    ] },
-    { label: 'Клиенты', items: [
-        table('clients', 'Клиенты', 'role_admin role_operator'), table('sessions', 'Сеансы', 'role_admin role_operator role_accountant'),
-        table('bookings', 'Бронирования', 'role_admin role_operator'), table('invoices', 'Счета', 'role_admin role_accountant')
-    ] },
-    { label: 'Персонал', items: [
-        table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности', 'role_admin role_hr')
-    ] },
+    { label: 'Разное', items: [{ label: 'Обновить страницу', action: 'reload' }, { label: 'SQL-консоль', href: '/documents', roles: 'role_admin' }] },
+    { label: 'Документы', page: 'documents', roles: 'role_admin', items: [report('clients', 'Список клиентов'), report('employees', 'Список сотрудников'), report('workplaces', 'Список рабочих мест')] },
+    { label: 'Клиенты', items: [table('clients', 'Клиенты', 'role_admin role_operator'), table('sessions', 'Сеансы', 'role_admin role_operator'), table('bookings', 'Бронирования', 'role_admin role_operator'), table('invoices', 'Счета', 'role_admin role_accountant')] },
+    { label: 'Персонал', items: [table('employees', 'Сотрудники', 'role_admin role_hr'), table('positions', 'Должности', 'role_admin role_hr')] },
     { label: 'Оборудование', items: [
-        table('workplaces', 'Рабочие места'), table('equipment', 'Оборудование'), SEPARATOR,
-        table('motherboards', 'Материнские платы'), table('processors', 'Процессоры'), table('ram', 'Модули памяти'),
-        table('monitors', 'Мониторы'), table('mice', 'Мыши'), table('keyboards', 'Клавиатуры'), table('software', 'Программы'),
-        SEPARATOR,
-        table('workplace-hdd', 'Рабочее место — HDD', 'role_admin role_tech_spec'),
-        table('workplace-ssd', 'Рабочее место — SSD', 'role_admin role_tech_spec'),
-        table('workplace-gpu', 'Рабочее место — видеокарты', 'role_admin role_tech_spec'),
-        table('workplace-monitors', 'Рабочее место — мониторы', 'role_admin role_tech_spec'),
-        table('workplace-ram', 'Рабочее место — оперативная память', 'role_admin role_tech_spec'),
-        table('workplace-software', 'Рабочее место — ПО', 'role_admin role_tech_spec')
+        table('workplaces', 'Рабочие места'), table('motherboards', 'Материнские платы', 'role_admin role_tech_spec role_user'),
+        table('processors', 'Процессоры', 'role_admin role_tech_spec role_user'), table('ram', 'Оперативная память', 'role_admin role_tech_spec role_user'),
+        table('monitors', 'Мониторы', 'role_admin role_tech_spec role_user'), table('mice', 'Мыши', 'role_admin role_tech_spec role_user'),
+        table('keyboards', 'Клавиатуры', 'role_admin role_tech_spec role_user'), table('software', 'Программы', 'role_admin role_tech_spec role_user'),
+        SEPARATOR, table('workplace-hdd', 'Рабочее место — HDD', 'role_admin role_tech_spec'), table('workplace-ssd', 'Рабочее место — SSD', 'role_admin role_tech_spec'),
+        table('workplace-gpu', 'Рабочее место — видеокарты', 'role_admin role_tech_spec'), table('workplace-monitors', 'Рабочее место — мониторы', 'role_admin role_tech_spec'),
+        table('workplace-ram', 'Рабочее место — оперативная память', 'role_admin role_tech_spec'), table('workplace-software', 'Рабочее место — ПО', 'role_admin role_tech_spec')
     ] },
-    { label: 'Справочники', items: [
-        table('tariffs', 'Тарифы'), table('streets', 'Улицы'), table('units', 'Единицы измерения'),
-        table('memory-types', 'Типы памяти'), table('form-factors', 'Форм-факторы'), table('sockets', 'Сокеты')
-    ] },
+    { label: 'Справочники', items: [table('tariffs', 'Тарифы'), table('streets', 'Улицы', 'role_admin role_hr'), table('units', 'Единицы измерения'), table('memory-types', 'Типы памяти', 'role_admin role_tech_spec role_user'), table('form-factors', 'Форм-факторы', 'role_admin role_tech_spec role_user'), table('sockets', 'Сокеты', 'role_admin role_tech_spec role_user')] },
     { label: 'Просмотр данных', href: '/', page: 'data' },
     { label: 'Аналитика', href: '/analytics', page: 'analytics', roles: 'role_admin role_accountant' },
-    { label: 'Окно', items: [
-        { label: 'Просмотр данных', href: '/' }, { label: 'Документы', href: '/documents', roles: 'role_admin' },
-        { label: 'Аналитика', href: '/analytics', roles: 'role_admin role_accountant' }, SEPARATOR,
-        { label: 'Во весь экран', action: 'fullscreen' }
-    ] },
-    { label: 'Справка', items: [
-        { label: 'Руководство пользователя', href: '/user-guide', page: 'user-guide' },
-        { label: 'О программе', href: '/about', page: 'about' }
-    ] }
+    { label: 'Окно', items: [{ label: 'Просмотр данных', href: '/' }, { label: 'Документы', href: '/documents', roles: 'role_admin' }, { label: 'Аналитика', href: '/analytics', roles: 'role_admin role_accountant' }, SEPARATOR, { label: 'Во весь экран', action: 'fullscreen' }] },
+    { label: 'Справка', items: [{ label: 'Руководство пользователя', href: '/user-guide', page: 'user-guide' }, { label: 'О программе', href: '/about', page: 'about' }] }
 ];
-
-const ACTIONS = {
-    reload: () => location.reload(),
-    fullscreen: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
-};
-const PAGES = {
-    '/': 'data', '/analytics': 'analytics', '/documents': 'documents', '/settings': 'settings',
-    '/user-guide': 'user-guide', '/about': 'about'
-};
+const ACTIONS = { reload: () => location.reload(), fullscreen: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() };
+const PAGES = { '/': 'data', '/analytics': 'analytics', '/documents': 'documents', '/settings': 'settings', '/user-guide': 'user-guide', '/about': 'about' };
 const current = PAGES[location.pathname];
-
 function roles(item) { return item.roles ? ` data-roles="${item.roles}"` : ''; }
 function renderDropdownItem(item) {
     if (item.separator) return '<div class="menu-separator"></div>';
@@ -67,43 +39,23 @@ function renderDropdownItem(item) {
 }
 function renderTopItem(item) {
     const active = item.page && item.page === current ? ' active' : '';
-    const button = item.items
-        ? `<button type="button" class="menu-button${active}">${item.label}</button>`
-        : `<a class="menu-button${active}" href="${item.href}"${roles(item)}>${item.label}</a>`;
-    const dropdown = item.items ? `<div class="menu-dropdown">${item.items.map(renderDropdownItem).join('')}</div>` : '';
-    return `<div class="menu-item"${roles(item)}>${button}${dropdown}</div>`;
+    const button = item.items || item.preferences ? `<button type="button" class="menu-button${active}">${item.label}</button>` : `<a class="menu-button${active}" href="${item.href}"${roles(item)}>${item.label}</a>`;
+    const contents = item.preferences ? '' : item.items ? item.items.map(renderDropdownItem).join('') : '';
+    return `<div class="menu-item"${roles(item)}>${button}${item.items ? `<div class="menu-dropdown">${contents}</div>` : ''}</div>`;
 }
-
 const menuBar = document.getElementById('menuBar');
 if (menuBar) menuBar.innerHTML = MENU.map(renderTopItem).join('');
+initPreferences();
 applyRoles().catch(error => console.error('Не удалось применить права интерфейса:', error));
-
 function closeMenu() { document.querySelectorAll('.menu-item.open').forEach(item => item.classList.remove('open')); }
 document.addEventListener('click', event => {
     const menuButton = event.target.closest('.menu-item > button.menu-button');
-    if (menuButton) {
-        const item = menuButton.closest('.menu-item');
-        const wasOpen = item.classList.contains('open');
-        closeMenu();
-        if (!wasOpen) item.classList.add('open');
-        return;
-    }
+    if (menuButton) { const item = menuButton.closest('.menu-item'); const wasOpen = item.classList.contains('open'); closeMenu(); if (!wasOpen) item.classList.add('open'); return; }
     const actionButton = event.target.closest('.menu-dropdown-item[data-action]');
     if (actionButton) { closeMenu(); ACTIONS[actionButton.dataset.action]?.(); return; }
     const tableLink = event.target.closest('.menu-dropdown-item[data-table]');
-    if (tableLink) {
-        const tab = document.querySelector(`.table-tab[data-table="${tableLink.dataset.table}"]`);
-        if (tab) {
-            event.preventDefault();
-            history.replaceState(null, '', tableLink.getAttribute('href'));
-            tab.click();
-        }
-    }
+    if (tableLink) { const tab = document.querySelector(`.table-tab[data-table="${tableLink.dataset.table}"]`); if (tab) { event.preventDefault(); history.replaceState(null, '', tableLink.getAttribute('href')); tab.click(); } }
     if (!event.target.closest('.menu-item')) closeMenu();
 });
 document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-
-if (current === 'data') {
-    const name = new URLSearchParams(location.search).get('table');
-    if (name) document.querySelector(`.table-tab[data-table="${name}"]`)?.click();
-}
+if (current === 'data') { const name = new URLSearchParams(location.search).get('table'); if (name) document.querySelector(`.table-tab[data-table="${name}"]`)?.click(); }
