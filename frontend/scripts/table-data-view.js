@@ -33,48 +33,78 @@ const TABLES = {
   clients: ['Клиенты', '/clients', 'role_admin role_operator']
 };
 
-function renderRows(rows) {
+function escapeHtml(value) {
+  if (value === null || value === undefined || value === '') return '—';
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) value = value.slice(0, 10).split('-').reverse().join('.');
+  return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+}
+
+function compareValues(a, b) {
+  if (a === null || a === undefined || a === '') return b === null || b === undefined || b === '' ? 0 : 1;
+  if (b === null || b === undefined || b === '') return -1;
+  const aText = String(a).trim();
+  const bText = String(b).trim();
+  const aNumber = aText !== '' ? Number(aText) : NaN;
+  const bNumber = bText !== '' ? Number(bText) : NaN;
+  if (Number.isFinite(aNumber) && Number.isFinite(bNumber)) return aNumber - bNumber;
+  return aText.localeCompare(bText, 'ru', { numeric: true, sensitivity: 'base' });
+}
+
+const renderedSort = {};
+
+function renderRows(rows, titleText, key) {
   const root = document.getElementById('recordsContainer');
   const title = document.getElementById('tableTitle');
   const count = document.getElementById('recordCount');
   if (!root) return;
+
+  if (title) title.textContent = titleText;
   if (!rows.length) {
-    root.innerHTML = '<div class="empty-state"><h3>Данные не найдены</h3></div>';
+    root.innerHTML = '<div class="empty-state"><i data-lucide="database"></i><h3>Данные не найдены</h3></div>';
+    if (window.lucide) lucide.createIcons();
     if (count) count.textContent = '0 записей';
     return;
   }
+
   const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
-  const table = document.createElement('table');
-  table.className = 'database-table';
-  const thead = document.createElement('thead');
-  const header = document.createElement('tr');
-  for (const column of columns) { const th = document.createElement('th'); th.textContent = column; header.append(th); }
-  thead.append(header);
-  const tbody = document.createElement('tbody');
-  for (const row of rows) {
-    const tr = document.createElement('tr');
-    for (const column of columns) { const td = document.createElement('td'); const value = row[column]; td.textContent = value == null ? '—' : String(value); tr.append(td); }
-    tbody.append(tr);
-  }
-  table.append(thead, tbody);
-  const wrap = document.createElement('div'); wrap.className = 'database-table-wrap'; wrap.append(table);
-  root.replaceChildren(wrap);
-  if (title) title.textContent = rows.title ?? '';
+  const sort = renderedSort[key];
+  const sortedRows = sort
+    ? [...rows].sort((a, b) => compareValues(a[sort.key], b[sort.key]) * (sort.direction === 'asc' ? 1 : -1))
+    : rows;
+
+  const headers = columns.map(column => {
+    const active = sort?.key === column;
+    const direction = active ? sort.direction : null;
+    const indicator = direction === 'asc' ? ' ▲' : direction === 'desc' ? ' ▼' : ' ↕';
+    const ariaSort = direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none';
+    return `<th aria-sort="${ariaSort}"><button type="button" class="table-sort${active ? ' active' : ''}" data-table-sort="${escapeHtml(column)}" aria-label="Сортировать по ${escapeHtml(column)}"><span>${escapeHtml(column)}</span><span class="sort-indicator">${indicator}</span></button></th>`;
+  }).join('');
+
+  const body = sortedRows.map(row => `<tr>${columns.map(column => `<td>${escapeHtml(row[column])}</td>`).join('')}</tr>`).join('');
+
+  root.innerHTML = `<div class="database-table-wrap"><table class="database-table"><thead><tr>${headers}</tr></thead><tbody>${body}</tbody></table></div>`;
+  if (window.lucide) lucide.createIcons();
   if (count) count.textContent = `${rows.length} записей`;
+
+  root.queryset = { columns, rows: sortedRows, title: titleText, name: key };
 }
 
 async function initTableData() {
   const me = await userApi.me();
   const tabs = document.getElementById('tableTabs');
-  if (!tabs) return;
+  const root = document.getElementById('recordsContainer');
+  if (!tabs || !root) return;
 
-  // Add missing tabs from the real read endpoints; each is a normal table tab.
   for (const [key, [label, , roles]] of Object.entries(TABLES)) {
     if (tabs.querySelector(`[data-table="${key}"]`)) continue;
     const button = document.createElement('button');
-    button.className = 'table-tab'; button.dataset.table = key; button.dataset.roles = roles;
-    button.textContent = label; tabs.append(button);
+    button.className = 'table-tab';
+    button.dataset.table = key;
+    button.dataset.roles = roles;
+    button.innerHTML = `<span>${label}</span>`;
+    tabs.append(button);
   }
+
   tabs.querySelectorAll('[data-table]').forEach(tab => {
     const config = TABLES[tab.dataset.table];
     if (config && !config[2].split(' ').includes(me.role)) tab.remove();
@@ -85,22 +115,38 @@ async function initTableData() {
     if (!config || !config[2].split(' ').includes(me.role)) return;
     const title = document.getElementById('tableTitle');
     if (title) title.textContent = config[0];
-    const root = document.getElementById('recordsContainer');
-    if (root) root.textContent = 'Загрузка данных…';
+    root.innerHTML = '<div class="empty-state"><i data-lucide="loader-circle"></i><h3>Загрузка данных...</h3></div>';
+    if (window.lucide) lucide.createIcons();
     try {
       const rows = await request(config[1]);
-      renderRows(rows);
-      if (title) title.textContent = config[0];
+      renderRows(rows, config[0], key);
+      root.dataset.table = key;
     } catch (error) {
-      if (root) root.textContent = error.message || 'Не удалось загрузить данные';
+      root.innerHTML = `<div class="empty-state"><i data-lucide="triangle-alert"></i><h3>Не удалось загрузить данные</h3><p>${String(error.message || 'Ошибка запроса').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</p></div>`;
+      if (window.lucide) lucide.createIcons();
     }
   };
 
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-table-sort]');
+    if (!button) return;
+    const key = root.dataset.table;
+    const column = button.dataset.tableSort;
+    const previous = renderedSort[key];
+    renderedSort[key] = { key: column, direction: previous?.key === column && previous.direction === 'asc' ? 'desc' : 'asc' };
+    const config = TABLES[key];
+    if (config) show(key);
+  });
+
   tabs.addEventListener('click', event => {
     const tab = event.target.closest('[data-table]');
-    if (tab && TABLES[tab.dataset.table]) show(tab.dataset.table);
+    if (tab && TABLES[tab.dataset.table]) {
+      root.dataset.table = tab.dataset.table;
+      show(tab.dataset.table);
+    }
   });
   document.addEventListener('table-changed', event => show(event.detail.table));
+
   const selected = tabs.querySelector('.table-tab.active');
   if (selected && TABLES[selected.dataset.table]) show(selected.dataset.table);
 }
