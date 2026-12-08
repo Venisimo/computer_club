@@ -1,3 +1,6 @@
+// Load the table-tab handlers before building menu links that activate those tabs.
+import './table-data-view.js';
+
 import { applyRoles } from './guard.js';
 import { initPreferences } from './preferences.js';
 
@@ -92,7 +95,7 @@ function renderTopItem(item) {
         : `<a class="menu-button${active}" href="${item.href}"${roles(item)}>${item.label}</a>`;
     const dropdownContent = item.preferences
         ? `<div class="preferences-dropdown">
-            <label class="preference-control"><span data-i18n="font">Шрифт</span><select data-preference="font"><option value="inter">Inter</option><option value="system">System</option></select></label>
+            <label class="preference-control"><span data-i18n="font">Шрифт</span><select data-preference="font"><option value="inter">Inter</option><option value="system">System</option><option value="roboto">Roboto</option></select></label>
             <label class="preference-control"><span data-i18n="language">Язык</span><select data-preference="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
             <label class="preference-control"><span data-i18n="theme">Тема</span><select data-preference="theme"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></label>
         </div>`
